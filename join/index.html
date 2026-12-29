@@ -420,6 +420,114 @@ dialog .room{justify-content:center}
 #rekey input{min-height:2.9rem}.tools form{padding-bottom:1rem}.tools .link{display:flex;align-items:center}
 @media(max-width:500px){.tools form button{width:100%}.roomReady .primary{padding-inline:1rem}.roomReady p{font-size:.95rem}.dialogBody{padding:1rem}.hub header .row,.log header .row{flex-wrap:wrap}.mode-teach .stage0 h1{font-size:1.95rem}}
 
+/* 配對題以同一條垂直閱讀線呈現，題目和按鈕保持相同位置。 */
+.mode-match .practice{width:min(93%,36rem);gap:clamp(12px,2.7vh,30px);padding-block:1.1rem;align-items:stretch}
+.mode-match .taskhead{text-align:center;justify-items:center;gap:.36rem}
+.mode-match .taskhead h1{text-align:center;font-size:clamp(1.75rem,min(3.1vw,5.3vh),2.7rem);text-wrap:balance}
+.mode-match .taskhead p{font-size:1.07rem;font-weight:540;color:var(--muted);text-wrap:balance}
+.mode-match .taskhead .pair{display:flex;justify-content:center;gap:.9em;font-size:.96rem}
+.mode-match .taskhead .pair span{color:var(--muted);font-weight:520}
+.mode-match .taskhead .pair b{font-weight:700}
+.mode-match .workspace{font-size:clamp(1.1rem,1.48vw,1.32rem)}
+.mode-match .matches{display:grid;width:min(100%,24em);margin-inline:auto;gap:clamp(15px,2.9vh,35px)}
+.mode-match .matchrow{border:none;display:grid;grid-template-columns:minmax(0,1fr);gap:.42em;justify-content:stretch;align-items:stretch;padding:0}
+.mode-match .matchrow strong{position:relative;justify-self:center;font-size:1.08em;line-height:1.4;letter-spacing:.005em;display:inline-flex;gap:.48em;align-items:center;color:#292c33;font-weight:710}
+.mode-match .itemIndex{display:grid;place-items:center;height:1.58em;min-width:1.58em;font-size:.72em;line-height:1;background:#eceef3;color:#505760;border-radius:50%;font-weight:650;transition:color .14s,background .14s}
+.mode-match .current strong{color:var(--deep)}
+.mode-match .current .itemIndex{color:white;background:var(--blue)}
+.mode-match .matchrow .row{display:grid;grid-template-columns:repeat(var(--parts),minmax(0,1fr));gap:.32em;background:#eff1f5;border-radius:15px;padding:.22em}
+.mode-match .matchrow .opt{width:100%;min-width:0;min-height:2.34em;padding:.34em .2em;border:0;background:#fff;color:#1e2430;display:flex;justify-content:center;align-items:center;gap:.32em;font-size:.96em;font-weight:610;line-height:1.35;border-radius:11px;box-shadow:0 1px 3px #132c491c;position:relative;opacity:1}
+.mode-match .matchrow .opt:hover:not(:disabled){background:#e1edff;color:#004a9a}
+.mode-match .matchrow .opt.chosen,.mode-match .matchrow .opt.chosen:hover:not(:disabled){background:var(--blue);color:#fff;box-shadow:none}
+.mode-match .matchrow .opt .icon{width:1.05em;height:1.05em;stroke-width:2.7;flex:none}
+.mode-match .matchrow .opt.correct{color:#095332;background:#d4f3e2;box-shadow:inset 0 0 0 1.5px #318860}
+.mode-match .matchrow .opt.incorrect{background:#ffebe7;color:#962e1c;box-shadow:inset 0 0 0 1.5px #d28273}
+.mode-match #pairStatus{color:var(--muted);font-size:1rem;font-weight:620;white-space:nowrap;font-variant-numeric:tabular-nums}
+.mode-match footer{justify-content:center;gap:1.3rem;padding-inline:1rem}
+.mode-match footer .meta{position:absolute;left:var(--edge)}
+.mode-match footer .row.nav{flex-wrap:nowrap}
+.mode-match .review,.mode-match .instruct{font-size:1rem;line-height:1.45;gap:.16rem;padding:.68em .95em}
+.mode-match .reviewPairs{gap:1.05rem;padding-block:.75rem}
+.mode-match .reviewPairs .matches{gap:1.5vh}
+.mode-match .reviewPairs .matchrow{gap:.24em}
+.mode-match .reviewPairs .matchrow strong{font-size:1em}
+.mode-match .reviewPairs .matchrow .opt{min-height:2.1em}
+.mode-match .matches.four{gap:1.65vh}
+.mode-match .matches.four .matchrow{gap:.28em}
+.mode-match .matches.four .opt{min-height:2.16em}
+.mode-match .reviewPairs .matches.four{gap:1vh}
+.mode-match .reviewPairs .matches.four .matchrow{gap:.18em}
+.mode-match .reviewPairs .matches.four .opt{min-height:1.94em;padding:.2em}
+.mode-match .reviewPairs:has(.solved) .taskhead p{display:none}
+.mode-match .reviewPairs:has(.solved) .instruct:empty{display:none}
+.mode-match .reviewPairs:has(.review) .taskhead p{display:none}
+.mode-match .reviewPairs:has(.instruct) .taskhead p{display:block}
+.mode-match footer .nav button{white-space:nowrap}
+.mode-match .nav .ghost{color:var(--deep)}
+.mode-match footer button[data-a=prev]{background:transparent;color:var(--deep)}
+.mode-match button[data-a=submit]:disabled{background:#e0e3e9;color:#505664}
+.mode-match button[data-a=submit]{min-width:7.2em}
+@media(min-width:761px){
+ .mode-pick .practice,.mode-write .practice,.mode-numbers .practice{width:min(90%,40rem)}
+ .mode-numbers .field{gap:.8em}.mode-numbers .field b:first-child{min-width:9em}
+ .mode-write .field{gap:.9em}.mode-write .field b:first-child{min-width:7em}
+ .mode-lab .practice,.mode-order .practice{width:min(92%,54rem)}
+}
+@media(max-width:1150px){.mode-match footer .clock{display:none}}
+@media(max-width:860px){.mode-match footer .meta{display:none}.mode-match footer{gap:.8rem}}
+@media(max-width:760px){
+ .mode-match .practice{width:min(92%,32rem);padding-block:1rem}
+ .mode-match .taskhead .pair{font-size:.91rem}.mode-match .taskhead h1{font-size:1.6rem}
+ .mode-match .taskhead p{font-size:1rem}
+ .mode-match .workspace{font-size:1rem}
+ .mode-match .matches{gap:clamp(16px,3vh,1.65rem)}
+ .mode-match .matchrow .opt,.mode-match .matches.four .opt{min-height:44px;gap:.22em}
+ .mode-match .matchrow strong{font-size:1.15em}
+ .mode-match footer{padding:.6rem .4rem;gap:.5rem}
+ .mode-match footer .nav{gap:.2rem}
+ .mode-match footer .nav button{padding-inline:.66em}
+ .mode-match footer .nav button[data-a=submit]{min-width:5.8em}
+ .mode-match #pairStatus{font-size:.92rem}
+ .mode-match .reviewPairs .matchrow strong{font-size:1.08rem}
+ .mode-match .reviewPairs .matchrow .opt{min-height:2.3rem}
+}
+@media(max-width:370px){
+ .mode-match .matchrow .opt{font-size:.88rem}
+ .mode-match .taskhead h1{font-size:1.45rem}
+ .mode-match .matchrow .row{gap:.22em}
+ .mode-match footer .nav button{padding-inline:.42em}
+ .mode-match #count{font-size:.85rem}
+ .mode-match .taskhead .pair{font-size:.84rem}
+ .mode-match .matchrow strong{font-size:1.05em}
+}
+@media(min-width:761px) and (max-height:740px){
+ .mode-match .practice{padding-block:.68rem;gap:1rem}
+ .mode-match .workspace{font-size:clamp(1.08rem,2.55vh,1.22rem)}
+ .mode-match .matches{gap:2vh}
+ .mode-match .taskhead{gap:.22rem}
+ .mode-match .taskhead h1{font-size:clamp(1.85rem,4.8vh,2.35rem)}
+ .mode-match .taskhead p{font-size:1rem}
+ .mode-match .matchrow .opt{min-height:2.26em}
+ .mode-match .reviewPairs{gap:.6rem}
+ .mode-match .reviewPairs .matches{gap:1.2vh}
+ .mode-match .reviewPairs .review,.mode-match .instruct{font-size:.96rem;padding:.55rem .85rem}
+}
+@media(min-width:761px) and (max-height:650px){
+ .mode-match .workspace{font-size:1.03rem}
+ .mode-match .taskhead h1{font-size:1.67rem}
+ .mode-match .taskhead .pair{font-size:.89rem}
+ .mode-match .practice{gap:.6rem;padding-block:.55rem}
+ .mode-match .matchrow{gap:.24em}
+ .mode-match .matchrow .opt{min-height:2.18em;padding:.2em .12em}
+ .mode-match .matches.four{gap:1.25vh}
+ .mode-match .reviewPairs:has(.four) .taskhead .pair{display:none}
+ .mode-match .reviewPairs:has(.four) .taskhead p{display:none}
+ .mode-match .reviewPairs .matchrow .opt{min-height:1.8em}
+ .mode-match footer{min-height:4.25rem;padding-block:.5rem}
+}
+@media(prefers-reduced-motion:reduce){.mode-match .itemIndex{transition:none}}
+
+
 </style></head>
 <body data-role="student"><div id="notice" role="alert"></div><div id="app"><div class="joinbox">連接課堂中…</div></div><dialog id="pop"></dialog>
 <script id="data" type="application/json">{"pages":[{"section":0,"d":1,"title":"電腦怎樣處理資料？","kind":"home","start":0,"num":1},{"section":0,"d":1,"title":"甚麼是電腦？","kind":"teach","term":"執行程式指令","info":"電腦是能按照程式指令處理數據的電子設備。","art":"desk","cap":"電腦能依指令計算全班的平均分。","start":1,"num":2},{"section":0,"d":1,"title":"智能手機也是電腦","kind":"teach","term":"判斷的依據","info":"手機能執行應用程式，接收和處理數據。","art":"phone","cap":"相機程式能調整亮度，然後儲存照片。","start":2,"num":3},{"section":0,"d":2,"title":"哪些裝置能執行程式？","kind":"match","action":"把每件物品分到適當的一組。","rows":["智能手機","紙本筆記簿","手提電腦"],"options":["能執行程式","不能執行程式"],"extra":"再舉一件能執行程式、外形卻不像桌上電腦的裝置。","start":3,"num":4,"qid":0},{"section":0,"d":1,"title":"數據和資訊","kind":"teach","term":"資料經過處理","info":"每位學生的回答是原始數據。把回答整理成統計圖，就能看出全班的情況。","art":"pie","cap":"模擬調查　20 人之中有 12 人答「會」。","start":5,"num":5},{"section":0,"d":2,"title":"記憶體和儲存裝置","kind":"teach","term":"暫存與長期保存","info":"記憶體（RAM）暫存工作資料，斷電後內容會消失。固態硬碟（SSD）可長期保留已儲存的檔案。","art":"memory","cap":"開啟報告時需要 RAM，儲存報告時可以寫入 SSD。","start":6,"num":6},{"section":0,"d":3,"title":"下課前，檔案放在哪裏？","kind":"match","action":"假設只有 RAM 及 SSD，並已關閉自動儲存。為每項工作找出合適的部件。","rows":["暫存正在編輯的內容","保留已儲存的報告","關機後仍保存的照片"],"options":["記憶體 RAM","固態硬碟 SSD"],"extra":"向同桌解釋只把文件留在畫面上，有甚麼風險。","start":8,"num":7,"qid":1},{"section":1,"d":1,"title":"輸入是甚麼？","kind":"teach","term":"資料進入電腦","info":"輸入設備把資料或指令送入電腦。判斷時，先找出電腦收到甚麼。","art":"keys","cap":"鍵盤送入文字，滑鼠送入位置和點擊訊號。","start":11,"num":8},{"section":1,"d":1,"title":"取得圖像的兩種方式","kind":"teach","term":"掃描器和攝像頭","info":"掃描器讀取平放的文件。攝像頭可連續擷取即時影像。","art":"capture","cap":"保存紙本圖畫、參加視像會議，各適合用哪一種？","start":12,"num":9},{"section":1,"d":2,"title":"替校園電視台選設備","kind":"match","action":"每件設備用一次。配對後，說出它送入電腦的資料。","rows":["直播運動會畫面","收錄旁白","逐頁掃描舊校刊"],"options":["掃描器","麥克風","攝像頭"],"extra":"若要替片段打上字幕，還會用到哪一件輸入設備？","start":13,"num":10,"qid":2},{"section":1,"d":2,"title":"同一塊觸控螢幕","kind":"teach","term":"看資料的方向","info":"觸控感應器接收你的點選。顯示器把畫面呈現給你。","art":"tap","cap":"手指點選「會」，手機顯示「已收到」。","start":15,"num":11},{"section":1,"d":2,"title":"哪一次是輸入？","kind":"match","action":"看清動作，逐行判斷資料的方向。","rows":["點選「會」","看見「已收到」","滑動手指放大相片","螢幕顯示放大後的相片"],"options":["輸入","輸出"],"extra":"向同桌解釋為甚麼觸控螢幕可以屬於兩類設備。","start":17,"num":12,"qid":3},{"section":1,"d":1,"title":"麥克風接收甚麼？","kind":"teach","term":"收音","info":"麥克風把聲音轉成訊號，供電腦接收。","art":"mic","cap":"聲音的強弱會令訊號改變。","start":19,"num":13},{"section":1,"d":1,"title":"從聲音到文字","kind":"teach","term":"語音識別","info":"語音識別程式分析聲音訊號，辨認說話內容，轉成文字或指令。","art":"voice","cap":"同音字需要根據前後文判斷。","start":20,"num":14},{"section":1,"d":3,"title":"完成一次語音輸入","kind":"order","action":"把說話變成螢幕上的文字。從第一個動作開始排列。","rows":[],"options":["螢幕顯示文字","程式辨認字詞","麥克風收音"],"extra":"說「閱讀」卻出現「月讀」，你會先檢查哪個步驟？","start":21,"num":15,"qid":4},{"section":2,"d":1,"title":"中央處理器 CPU","kind":"teach","term":"執行指令","info":"中央處理器負責執行程式指令和處理數據。","art":"cpu","cap":"CPU 是 Central Processing Unit 的簡稱。","start":24,"num":16},{"section":2,"d":1,"title":"誰安排工作？","kind":"teach","term":"控制單元（CU）","info":"控制單元解讀指令，協調各部件的工作。","art":"control","cap":"按下加號後，控制單元安排執行加法。","start":25,"num":17},{"section":2,"d":1,"title":"誰負責計算？","kind":"teach","term":"算術邏輯單元（ALU）","info":"算術邏輯單元可以做加法，也能比較兩個數的大小。","art":"alu","cap":"6 ＋ 2 ＝ 8　　6 大於 2","start":26,"num":18},{"section":2,"d":2,"title":"CPU 內的分工","kind":"match","action":"判斷每項工作由哪個單元負責。","rows":["解讀加法指令","計算 6 加 2","比較兩個數的大小"],"options":["控制單元","算術邏輯單元"],"extra":"「安排做加法」和「做加法」有甚麼分別？","start":27,"num":19,"qid":5},{"section":2,"d":1,"title":"快速取用與傳送","kind":"teach","term":"快取記憶體和匯流排","info":"快取記憶體暫存常用資料，方便 CPU 快速取得。匯流排是部件之間傳送數據和指令的通道。","art":"bus","cap":"一個暫存資料，一個傳送資料。","start":29,"num":20},{"section":2,"d":1,"title":"演算法","kind":"teach","term":"按明確步驟解決問題","info":"排序時，從未排列的數中找出最小的數，放到下一個位置，然後重複。","art":"sort","cap":"把 7、9、4 排成 4、7、9。","start":30,"num":21},{"section":2,"d":2,"title":"把票數由小至大排列","kind":"order","action":"四個選項的票數如下。每次從餘下的票數中選最小的一個。","rows":[],"options":["12 票","5 票","16 票","3 票"],"extra":"若新增一個 8 票的選項，它應放在哪兩個數之間？","start":31,"num":22,"qid":6},{"section":2,"d":2,"title":"指令正確，計算卻出錯","kind":"pick","action":"已確認控制單元正確安排了減法。要檢查執行減法的部件，應先查哪一個？","rows":[],"options":["控制單元","算術邏輯單元","快取記憶體"],"extra":"跟同桌輪流扮演「安排」及「執行」兩個角色。","start":33,"num":23,"qid":7},{"section":3,"d":1,"title":"輸出是甚麼？","kind":"teach","term":"電腦把結果交給人","info":"輸出設備將電腦處理後的結果，轉成我們看得到或聽得到的形式。","art":"screen","cap":"螢幕顯示「已收到」是一次輸出。","start":35,"num":24},{"section":3,"d":1,"title":"看見與聽見","kind":"teach","term":"視覺和聽覺輸出","info":"顯示器和投影機呈現畫面。揚聲器和耳機把訊號轉成聲音。","art":"sound","cap":"同一段影片可以同時有畫面和聲音。","start":36,"num":25},{"section":3,"d":1,"title":"把文件交到手上","kind":"teach","term":"列印輸出","info":"印表機把電子文件印在紙上。掃描器則把紙上的圖文送入電腦。","art":"printer","cap":"同一張紙，資料方向可以不同。","start":37,"num":26},{"section":3,"d":2,"title":"校園廣播站的輸出","kind":"match","action":"每項工作選一件最合適的設備。","rows":["禮堂全場收聽廣播","把報告印成紙本","放大簡報給全班觀看"],"options":["印表機","投影機","揚聲器"],"extra":"如果電腦要接收主持人的聲音，會改用甚麼？","start":38,"num":27,"qid":8},{"section":3,"d":2,"title":"從操作到結果","kind":"teach","term":"輸入和處理","info":"輸入是送入資料或指令。處理是按照指令計算、比較或轉換資料。","art":"bold","cap":"在 Word 選取標題，按下粗體按鈕。","start":40,"num":28},{"section":3,"d":1,"title":"看見改變","kind":"teach","term":"處理和輸出","info":"Word 先改變所選文字的格式，再由顯示器呈現加粗的標題。","art":"word","cap":"標題的字沒有改變，字型粗細改變了。","start":42,"num":29},{"section":3,"d":3,"title":"排好格式再列印","kind":"order","action":"小晴要把標題改為粗體，先預覽，確認後才交紙本。按指定先後排列。","rows":[],"options":["螢幕顯示粗體標題","選取標題並按粗體","印表機印出報告","Word 套用粗體格式"],"extra":"找出最後兩步的共同點，並指出輸出形式的分別。","start":43,"num":30,"qid":9},{"section":4,"d":1,"title":"輸入、處理、輸出","kind":"teach","term":"IPO 模型","info":"Input、Processing、Output 分別指輸入、處理和輸出。每一步只回答一個問題。","art":"ipo","cap":"收到甚麼？做了甚麼？結果是甚麼？","start":46,"num":31},{"section":4,"d":2,"title":"平均分怎樣得來？","kind":"teach","term":"由數據得到結果","info":"輸入 70 和 90。程式計算兩個分數的平均值，螢幕顯示結果。","art":"avg","cap":"（70 ＋ 90）÷ 2 ＝ 80","start":47,"num":32},{"section":4,"d":1,"title":"先讀懂問卷","kind":"teach","term":"總人數和選擇人數","info":"每格代表一份回答。綠色表示選「會」，其餘表示選「不會」。","art":"poll","cap":"模擬問卷共 20 份。先數有幾格綠色。","start":49,"num":33},{"section":4,"d":2,"title":"把人數轉成百分比","kind":"teach","term":"求比例","info":"答「會」的人數除以總人數，得到比例，再寫成百分比。","art":"ratio","cap":"12 ÷ 20 ＝ 0.6 ＝ 60%","start":50,"num":34},{"section":4,"d":3,"title":"試改問卷人數","kind":"lab","action":"拖動滑桿，分別把答「會」的人數調到 8 和 15，記下兩次預測。","rows":["8 人佔全班","15 人佔全班"],"options":[],"extra":"比較兩次結果，指出哪個數保持不變。","start":52,"num":35,"qid":10},{"section":4,"d":3,"title":"換一班，再驗算","kind":"numbers","action":"另一班交回 25 份問卷，10 人選「會」。填好算式和顯示結果。","rows":["答「會」的人數","總人數","螢幕顯示的百分比"],"options":[],"extra":"再算 5 人佔 25 人多少，向同桌解釋為甚麼不再除以 20。","start":55,"num":36,"qid":11},{"section":5,"d":1,"title":"從關鍵字找資料","kind":"teach","term":"資料檢索","info":"檢索是按條件找出符合要求的資料。圖書館系統查找館藏資料庫，搜尋器則查找網頁索引。","art":"search","cap":"輸入相同關鍵字，兩個系統可以得到不同結果。","start":58,"num":37},{"section":5,"d":2,"title":"核實身分","kind":"teach","term":"生物識別","info":"感應器先取得面部或指紋資料。系統抽取特徵，與已登記的特徵比對。","art":"face","cap":"只取得一張臉的影像，還未完成身分核實。","start":59,"num":38},{"section":5,"d":1,"title":"指紋解鎖的關鍵一步","kind":"pick","action":"手機要確認使用者身分。下列哪一步屬於處理？","rows":[],"options":["感應器讀取指紋","螢幕顯示解鎖成功","比對兩組指紋特徵"],"extra":"哪個動作決定是否通過驗證？","start":61,"num":39,"qid":12},{"section":5,"d":1,"title":"由圖書館到超市","kind":"teach","term":"查找相符的紀錄","info":"圖書館會用書籍編號查館藏。超市收銀系統也需要識別商品。","art":"scan","cap":"想一想，掃描器和收銀系統分別做了甚麼。","start":62,"num":40},{"section":5,"d":3,"title":"掃一下條碼，價錢從哪裏來？","kind":"write","action":"收銀員掃描餅乾的條碼，螢幕顯示售價。每格寫一句，說清楚一個動作。","rows":["輸入了甚麼？","系統怎樣處理？","輸出了甚麼？"],"options":[],"extra":"交換口述答案，看看同桌能否聽出三個不同動作。","start":63,"num":41,"qid":13},{"section":5,"d":2,"title":"換一種輸出方式","kind":"pick","action":"收銀系統沿用相同的商品編號和價目表，改為只在收據印出價錢。哪一個部分改變了？","rows":[],"options":["輸出方式","查價方法","輸入資料"],"extra":"口頭舉出另一個只改變輸出方式的例子。","start":66,"num":42,"qid":14},{"section":5,"d":1,"title":"說清楚「處理」","kind":"teach","term":"用動詞描述工作","info":"以超市為例，處理是「按商品編號查價」。寫出電腦的名稱或部件，仍未交代它做了甚麼。","art":"price","cap":"比較、計算、排序、檢索，都是可以描述處理的動詞。","start":68,"num":43},{"section":5,"d":1,"title":"我的課堂紀錄","kind":"end","start":69,"num":44}],"chapters":["認識電腦","輸入資料","處理數據","輸出結果","分析問卷","生活應用"]}</script>
@@ -685,10 +793,61 @@ function field(z,i,a,blocked){
  const text=z.kind==='write'
  return '<label class="field"><b>'+z.rows[i]+'</b><input data-field="'+i+'" value="'+esc(a[i])+'" '+(blocked?'disabled ':'')+(text?'maxlength="80" autocomplete="off" placeholder="寫出一個動作"':'type="text" inputmode="numeric" maxlength="3" placeholder="填整數"')+'>'+(!text&&(z.kind==='lab'||i===2)?'<b>%</b>':'')+'</label>'
 }
+function pairWork(z,locked){
+ const d=draft(z),answer=answers[z.qid],review=locked&&(shown||solo&&answer)
+ const key=review?(student?solution:z)?.key:null
+ const picked=locked?(answer?.a||[]):d.a
+ const list=z.rows.map((name,i)=>{
+  const options=z.options.map((label,j)=>{
+   const selected=picked[i]===j,correct=key&&key[i]===j
+   const mark=correct?'correct':key&&selected?'incorrect':selected?'chosen':''
+   const text=correct?'正確答案':key&&selected?'原來的選擇':selected?'已選':''
+   const icon=correct||selected?ic(mark==='incorrect'?'close':'check'):''
+   return button('set-'+i+'-'+j,icon+'<span>'+esc(label)+'</span>','opt '+mark,
+     'aria-label="'+esc(name+'，'+label+(text?'，'+text:''))+'" aria-pressed="'+!!(selected||correct&&teacher)+'" '+(locked?'disabled':''))
+  }).join('')
+  return '<div role="group" aria-labelledby="pair-'+i+'" class="matchrow"><strong id="pair-'+i+'"><span class="itemIndex" aria-hidden="true">'+(i+1)+'</span>'+esc(name)+'</strong><div class="row">'+options+'</div></div>'
+ }).join('')
+ return '<div class="matches '+(z.rows.length===4?'four ':'')+(key?'solved':'')+'" style="--parts:'+z.options.length+'">'+list+'</div>'
+}
+function updatePairs(z){
+ const container=document.querySelector('.matches')
+ if(!container||teacher||shown||answers[z.qid]&&!draft(z).editing)return
+ const {a}=draft(z)
+ const open=z.rows.findIndex((_,i)=>!Number.isInteger(a[i]))
+ const n=z.rows.filter((_,i)=>Number.isInteger(a[i])).length
+ container.querySelectorAll('.matchrow').forEach((row,i)=>{
+  row.classList.toggle('current',open===i)
+  row.querySelectorAll('.opt').forEach((btn,j)=>{
+   const on=a[i]===j
+   if(on===btn.classList.contains('chosen'))return
+   btn.classList.toggle('chosen',on)
+   btn.setAttribute('aria-pressed',String(on))
+   btn.setAttribute('aria-label',z.rows[i]+'，'+z.options[j]+(on?'，已選':''))
+   if(on)btn.insertAdjacentHTML('afterbegin',ic('check'))
+   else btn.querySelector('svg')?.remove()
+  })
+ })
+ const status=el('pairStatus')
+ if(status)status.textContent='已選 '+n+' / '+z.rows.length
+ const send=document.querySelector('[data-a="submit"]')
+ if(send)send.disabled=!valid(z)
+}
+function pairPage(z,locked,actions){
+ const before=teacher&&!shown,editing=!locked
+ const label=teacher?'全班實作':editing?'輪到你':answers[z.qid]?'我的作答':'已截止'
+ let tip=''
+ if(before)tip='<div id="collect" class="instruct"></div>'
+ else if(!editing)tip=feedback(z)
+ const help=editing?'<span id="pairStatus" role="status" aria-live="polite"></span>':teacher?'<b id="count"></b>':''
+ const heading='<div class="taskhead"><div class="pair"><b>'+label+'　/　分類配對</b><span>任務 '+num(z.qid+1)+' / '+tasks.length+'</span></div><h1>'+esc(z.title)+'</h1><p>'+esc(z.action)+'</p></div>'
+ return '<section class="practice '+(locked?'reviewPairs':'choosePairs')+'">'+heading+'<div class="workspace">'+pairWork(z,locked)+'</div>'+tip+'</section>'+foot(actions,help)
+}
+
 function work(z,blocked){
  const d=draft(z),a=teacher&&shown?z.key:d.a
  const opt=(i,j,str)=>button('set-'+i+'-'+j,str,'opt'+(a[i]===j?' chosen':''),'aria-pressed="'+(a[i]===j)+'" '+(blocked?'disabled':''))
- if(z.kind==='match')return '<div class="matches">'+z.rows.map((r,i)=>'<div class="matchrow"><strong>'+r+'</strong><div class="row">'+z.options.map((v,j)=>opt(i,j,v)).join('')+'</div></div>').join('')+'</div>'
+
  if(z.kind==='pick')return '<div class="picks">'+z.options.map((s,j)=>opt(0,j,'<b>'+'ABC'[j]+'</b>'+s)).join('')+'</div>'
  if(z.kind==='order')return '<div class="sequence"><div class="bank">'+z.options.map((v,i)=>button('put'+i,v,'opt',blocked||a.includes(i)?'disabled':'')).join('')+'</div><div class="slots">'+z.options.map((_,i)=>button('undo'+i,'<b>'+(i+1)+'</b><span>'+(z.options[a[i]]||'待選')+'</span>','slot '+(a[i]!=null?'filled':''),blocked||a[i]==null?'disabled':'')).join('')+'</div></div>'
  const f=z.rows.map((_,i)=>field(z,i,a,blocked)).join('')
@@ -714,7 +873,7 @@ function feedback(z){
  let msg=''
  if(solo||shown){
  const correction=z.kind==='write'?s.key.join(' → '):readable(z,s.key)
- msg=(!teacher&&r?.ok!==true?'<strong>'+esc(correction)+'</strong>　':'')+(r&&r.ok===false&&s.hints?s.hints[r.a[0]]:s.reason)
+ msg=(z.kind!=='match'&&!teacher&&r?.ok!==true?'<strong>'+esc(correction)+'</strong>　':'')+(r&&r.ok===false&&s.hints?s.hints[r.a[0]]:s.reason)
  if(r?.ok===true)msg+='　'+z.extra
  }else msg=r.ok===null?'請檢查三句是否都有動詞。':r.ok?z.extra:'有項目需要訂正，請再試一次。'
  return '<div class="review '+(r?.ok===false?'mistake':'')+'"><b>'+head+'</b><p>'+msg+'</p></div>'
@@ -729,6 +888,7 @@ function exercise(){
  if(solo)actions=backBtn()+actions+(locked?nextBtn('下一頁'):'')
  else if(locked)actions='<span class="follow">'+(r?'已提交':'已截止')+'</span>'+actions
  }
+ if(z.kind==='match')return pairPage(z,locked,actions)
  return '<section class="practice"><div class="taskhead"><div class="pair"><b>'+ (teacher?'全班實作':locked&&r?'我的作答':'輪到你')+'　 /　 '+iconsGroup[z.kind]+'</b><span>任務 '+num(z.qid+1)+' / '+tasks.length+'</span></div><h1>'+z.title+'</h1><p>'+z.action+'</p></div><div class="workspace">'+work(z,locked)+'</div>'+feedback(z)+'</section>'+foot(actions,teacher?'<b id="count"></b>':'')
 }
 function records(){
@@ -756,6 +916,7 @@ function render(){
     demo(draft(z).v)
    }
   }
+ if(z.kind==='match')updatePairs(z)
  persist();update();scrollTo(0,0)
 }
 function menu(){
@@ -918,10 +1079,10 @@ document.addEventListener('click',e=>{
  const z=cur(),d=draft(z)
  if(a==='revise'){d.editing=true;render();return}
  if(!answers[z.qid]||d.editing){
- if(a==='clear'){drafts[z.qid]={a:[],hits:[],v:12,editing:true};render();return}
+ if(a==='clear'){drafts[z.qid]={a:[],hits:[],v:12,editing:true};if(z.kind==='match'){updatePairs(z);persist()}else render();return}
  if(a==='submit')return submit()
  if(a.startsWith('sample'))return lab(+a.slice(6),true)
- if(a.startsWith('set-')){const [,i,j]=a.split('-');d.a[+i]=+j;render();return}
+ if(a.startsWith('set-')){const [,i,j]=a.split('-');d.a[+i]=+j;if(z.kind==='match'){updatePairs(z);persist()}else render();return}
  if(a.startsWith('put')){let i=+a.slice(3);if(!d.a.includes(i))d.a.push(i);render();return}
  if(a.startsWith('undo')){d.a.splice(+a.slice(4),1);render();return}
  }}
