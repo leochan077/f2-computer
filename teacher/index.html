@@ -1498,7 +1498,7 @@ async function api(url,opts={}){
  if(url==='csv')return new Blob([asCSV([csvHead,...d.people.flatMap(p=>csvRows(p.id,p.answers,d.room))])],{type:'text/csv;charset=utf-8'})
  return d
 }
-function err(e){return e?.status||e?.network?e.message:'未能完成操作，請重試。'}
+function err(e){return e?.network?'未能連接課堂服務。請檢查網絡後重試。':e?.status?e.message:'未能完成操作，請重試。'}
 function entryNetwork(f){
  const wrap=document.createElement('div')
  wrap.className='connectivity'
@@ -1517,14 +1517,14 @@ function entryNetwork(f){
   try{
    await relay('status',{})
    if(turn!==seq)return
-   signal('ready','已連接 Firebase 課堂')
+   signal('ready','已連接課堂服務')
    const hint=f.querySelector('#issue')
    if(hint?.textContent.includes('請先檢查連線'))hint.textContent=''
   }catch(e){if(turn===seq)signal('down',err(e))}
  }
  recheck.addEventListener('click',check)
  check()
- return e=>{++seq;if(e.network)signal('down',err(e));else signal('ready','已連接 Firebase 課堂')}
+ return e=>{++seq;if(e.network)signal('down',err(e));else signal('ready','已連接課堂服務')}
 }
 
 
@@ -1539,7 +1539,7 @@ function hub(title,body,subtitle='',artwork=starter()){
 function login(msg=''){
  live=false;seq++;dismiss();saveToken('');setRoom('');notice.textContent=''
  document.title=(manage?'課堂紀錄':'教師投影')+' · 初二電腦'
- hub(manage?'課堂紀錄':'教師投影','<form><label>教師登入碼<input name="pass" type="password" maxlength="128" autocomplete="current-password" placeholder="請輸入初二 Firebase 教師登入碼" required></label><p id="issue" class="alert" role="alert"></p><button class="primary" type="submit">登入'+(manage?'查看紀錄':'開課')+'</button><p class="small">請在投影前登入。請用初二 Firebase 教師登入碼。</p></form>',manage?'按班別查看首次作答、訂正結果及三格解說。':'電腦怎樣處理資料？　44 頁 · 15 項練習')
+ hub(manage?'課堂紀錄':'教師投影','<form><label>教師登入碼<input name="pass" type="password" maxlength="128" autocomplete="current-password" placeholder="請輸入教師登入碼" required></label><p id="issue" class="alert" role="alert"></p><button class="primary" type="submit">登入'+(manage?'查看紀錄':'開課')+'</button><p class="small">教師投影和課堂紀錄共用同一個登入碼。請先暫停投影再登入。</p></form>',manage?'按班別查看首次作答、訂正結果及三格解說。':'電腦怎樣處理資料？　44 頁 · 15 項練習')
  el('issue').textContent=msg
  const f=$('form'),network=entryNetwork(f),submit=f.querySelector('button[type="submit"]')
  const issue=el('issue'),caption=submit.textContent
@@ -1551,7 +1551,7 @@ function login(msg=''){
   if(submit.disabled)return
   const pass=f.pass.value.trim()
   if(pass.length<12){
-   issue.textContent=/^[0-9０-９]{6}$/.test(pass)?'六位數是學生課室代碼的格式。請用教師專用檔案內的初二 Firebase 教師登入碼。':'教師登入碼最少 12 個字元。請檢查有沒有漏字。'
+   issue.textContent=/^[0-9０-９]{6}$/.test(pass)?'六位數課室代碼只供學生入堂。請輸入開課用的教師登入碼。':'教師登入碼最少 12 個字元。請檢查有沒有漏字。'
    f.pass.focus();f.pass.select();return
   }
   issue.textContent='';submit.disabled=true;submit.textContent='正在登入…'
