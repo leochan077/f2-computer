@@ -629,9 +629,134 @@ dialog .room{justify-content:center}
  .linkOptions .small{font-size:.94rem}
  .greeting:has([data-mode=down]){padding-block:1.1rem}
  @media(min-width:761px) and (max-height:850px){.greeting:has([data-mode=down]) h1{font-size:clamp(2rem,4vw,3.3rem)}.greeting:has([data-mode=down]) form{margin-top:1rem}}
- </style></head>
+ /* A continuous lesson, with examples drawn from the same survey. */
+.mode-teach .rail,.mode-home .rail,.mode-end .rail{display:none}
+.lectern,.mode-teach .chalk.textbook{--prose:clamp(20px,min(2.04vw,3.5vh),40px);font-size:var(--prose);font-weight:480;line-height:1.58;color:#182333}
+.lectern{display:grid;flex:1;grid-template-columns:1.12fr 1fr;gap:5.8%;align-items:center;width:min(88%,1720px);margin:auto;padding:4vh 0}
+.written h1,.textbook .lessonText h1{font-size:clamp(36px,min(4.1vw,7.1vh),84px);letter-spacing:-.025em;line-height:1.22;font-weight:800;margin:0;text-wrap:balance;text-align:left;color:#141d2a}
+.written p,.textbook .lessonText p,.closingNotes dd,.closingNotes dt{font-size:inherit;line-height:inherit;letter-spacing:.003em;margin:.9em 0 0;color:#344458;text-wrap:pretty}
+.written p.turn{color:#004fa9;font-weight:650}
+.lectern .written{max-width:25em}
+.frontPage h1{font-size:clamp(46px,min(5.7vw,9.5vh),102px);line-height:1.13}
+.frontPage .written p{max-width:21em}
+.objectives{border-top:1px solid #c8d1df;margin-top:1.2em;padding-top:.85em;font-size:.87em;line-height:1.65}
+.objectives strong{color:#0056ae}
+.objectives ol{margin:.38em 0 0;padding-left:1.5em}
+.objectives li{list-style:decimal;padding-left:.2em}
+.lectern .sheetView{border-block:2px solid #233655;margin:0;padding:1.04em 0 .75em;color:#1a2d47;align-self:center;font:inherit;min-width:0}
+.sheetView figcaption{margin:0 0 .86em;font-weight:730;font-size:1.12em;text-align:left;color:#192d46}
+.sheetView small{display:block;text-align:left;font-size:max(15px,.72em);color:#53657a;margin-top:1.22em;line-height:1.42}
+.votingGrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.votingGrid span{background:#edf1f5;text-align:center;font-size:.83em;padding:.47em 0;font-weight:620;color:#4c5a6c}
+.votingGrid span.yes{color:#004c85;background:#d4eaff}
+.surveyBars{display:grid;gap:1em;padding-block:.5em}
+.surveyBars>div{display:grid;grid-template-columns:2.3em 1fr 2.9em;align-items:center;gap:.56em}
+.surveyBars strong{font-size:.9em}
+.surveyBars b{text-align:right;letter-spacing:-.025em;font-size:1.18em;font-variant-numeric:tabular-nums}
+.surveyBars>div>div{background:#edf1f6}
+.surveyBars i{display:block;background:#0866c7;width:60%;height:1.5em}
+.surveyBars>div:last-child i{width:40%;background:#73869d}
+.answerLine{display:grid;grid-template-columns:1fr 1fr;gap:.65em;margin-top:1.4em}
+.answerLine>*{padding:.55em;border:2px solid #a3b0c2;border-radius:8px;text-align:center}
+.answerLine b{background:#e5f2ff;border-color:#005fc2;color:#0054a8}
+.sheetView .where{margin-left:23%;margin-top:-.3em;display:flex;align-items:flex-end;font-weight:650;color:#0054a8;gap:.4em}
+.sheetView .where svg{width:1.6em;height:1.85em}
+.sheetView .runningTotal{font:inherit;font-size:.9em;width:100%;border-collapse:collapse}
+.sheetView .runningTotal :is(th,td){font-size:inherit;background:transparent;padding:.35em .2em;text-align:left;border:0;border-bottom:1px solid #d3dce6}
+.sheetView .runningTotal th{font-weight:650;background:#edf3fa}
+.sheetView .runningTotal :is(th,td):last-child{text-align:right;color:#0059b8;font-weight:670;padding-right:.55em}
+.sheetView .threeLines,.closingNotes{display:grid;grid-template-columns:max-content 1fr;margin:0;align-items:baseline}
+.threeLines :is(dt,dd),.closingNotes :is(dt,dd){margin:0;padding:.5em 0;border-top:1px solid #cfdae6;font-size:.92em;line-height:1.46}
+.threeLines dt,.closingNotes dt{font-weight:720;color:#005ab9;padding-right:1.1em;align-self:stretch}
+.recap{grid-template-columns:1.45fr 1fr;gap:4.5%}
+.recap h1{font-size:clamp(34px,min(3.4vw,6.3vh),73px)}
+.recap .closingNotes{margin-top:1.1em}
+.mode-teach .chalk.textbook{width:min(87%,1650px);text-align:left;align-items:stretch;padding:clamp(14px,3vh,44px) 0;gap:clamp(13px,2.75vh,42px);justify-content:center}
+.textbook .lessonText p{margin-top:.56em;max-width:46em}
+.textbook .lessonText h1{font-size:clamp(31px,min(3.6vw,6.3vh),76px)}
+.mode-teach .chalk.textbook .stepsGraph{margin:0 auto;width:min(88%,111vh,1250px);line-height:1.27}
+.mode-teach .chalk.textbook .duo{width:min(77%,77vh,900px)}
+.textbook .unit svg{max-height:24vh}
+.textbook .unit>div{margin-top:.22em}
+.chalk.textbook .unit{font-size:.84em;align-self:center}
+.chalk.textbook .bridge{align-self:center;height:auto;min-height:0;padding-bottom:1.1em}
+.textbook .boardNote{width:100%;margin:0 auto;border-top:1px solid #c7d4e5;padding-top:.66em;text-align:left;line-height:1.5;font-size:.95em;font-weight:640;color:#064f9c}
+.textbook .boardNote:has(button){display:flex;justify-content:center}
+.questionHint{color:#14579c}
+body .taskhead .pair>span{font-variant-numeric:tabular-nums}
+body .taskhead .pair>span.exPurpose{color:#475875;font-size:.94em}
+body .practice .taskhead .pair{gap:.5em;flex-wrap:wrap}
+body header .saved{background:transparent;color:#40516a}
+body .coverFoot{color:#596779}
+#pop .dialogBody .tGuide p{margin:.68em 0;line-height:1.7;font-size:1em}
+#pop .dialogBody .tGuide b{color:#0054a4}
+body .rail{display:none}
+@media (max-height:685px) and (min-width:851px){
+ .mode-teach .chalk.textbook,.lectern{--prose:clamp(18px,3.22vh,22px);padding-block:1.8vh;gap:2.1vh}
+ .mode-teach .chalk.textbook .unit svg{max-height:21vh}
+ .lectern{column-gap:5%}
+ .frontPage h1{font-size:8.2vh}
+}
+@media (max-width:850px){
+ .lectern{width:90%;gap:4%}
+ .lectern .written h1{font-size:clamp(32px,5vw,44px)}
+ .lectern .written p{margin-top:.58em}
+ .mode-teach .chalk.textbook .stepsGraph{width:100%}
+ .lectern .sheetView{font-size:.9em}
+ .questionHint,.coverFoot>.meta+span{display:none}
+ .mode-teach .chalk.textbook{width:91%}
+ .mode-teach .textbook .lessonText h1{font-size:clamp(29px,4.9vw,46px)}
+ .textbook .lessonText p,.textbook .boardNote{font-size:clamp(18px,2.6vw,22px)}
+}
+@media (max-width:700px){
+ .lectern,.lectern.recap{display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:1.15em;width:90%;padding:22px 0;font-size:18px}
+ .lectern .sheetView{width:100%;padding:.55em 0;font-size:17px;margin:0 auto;border-width:1px}
+ .lectern .written{max-width:100%}
+ .lectern.frontPage h1{font-size:36px}.lectern.frontPage h1 br{display:none}
+ .lectern .written h1{font-size:30px;text-wrap:pretty}
+ .objectives{margin-top:.68em;padding-top:.46em;font-size:17px}
+ .sheetView figcaption,.sheetView small{margin:.35em 0}
+ .sheetView .surveyBars,.answerLine{margin:.56em 0}
+ .votingGrid span{font-size:15px;padding:.3em 0}
+ .mode-teach .chalk.textbook .unit{font-size:16px}
+ .mode-teach .chalk.textbook .unit svg{max-height:15vh}
+ .mode-teach .chalk.textbook .stepsGraph{margin:.5em auto}
+ .mode-teach .chalk.textbook .trio{display:grid;grid-template-columns:1fr 6% 1fr 6% 1fr;align-items:center}
+ .mode-teach .chalk.textbook .unit{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;text-align:center}
+ .mode-teach .chalk.textbook .bridge{transform:none;margin:0;width:100%;padding-bottom:2.1em}
+ .mode-teach .chalk.textbook .bridge svg{transform:none;width:100%}
+ .mode-teach .chalk.textbook .bridge.rev svg{transform:rotate(180deg)}
+ .mode-teach .chalk.textbook .unit svg{height:auto;width:100%}
+ .mode-teach footer,.mode-end footer,.mode-home footer{display:flex;flex-wrap:wrap;gap:.38rem;justify-content:space-between}
+ .mode-teach footer .nav,.mode-end footer .nav,.mode-home footer .nav{display:flex;flex-wrap:wrap;margin-left:auto;width:auto;max-width:100%;gap:.24rem}
+ .mode-teach footer button,.mode-end footer button,.mode-home footer button{font-size:15px;min-width:0;padding-inline:.62em}
+ .mode-teach footer .meta,.mode-end footer .meta,.mode-home footer .meta{display:none}
+ .mode-teach .textbook .lessonText h1{font-size:28px;text-wrap:pretty}
+ .mode-teach .chalk.textbook{gap:1em}
+ .mode-end .closingNotes{font-size:17px}
+ .taskhead .pair>span.exPurpose{display:none}
+}
+@media (prefers-reduced-motion:reduce){.lectern *,.textbook *{animation:none!important;transition:none!important}}
+
+
+.firstExample{display:grid;grid-template-columns:2fr 1fr;align-items:center;gap:1.5em;margin:.88em auto;width:min(100%,990px);font-size:1.08em}
+.firstExample strong{display:block;margin-bottom:.48em}
+.firstExample .votingGrid span{font-size:1em}
+.firstCount{padding-left:1.6em;border-left:1px solid #91a7c3}
+.firstCount b{display:block;font-size:1.94em;color:#0054a4}
+@media(max-width:700px){
+ .firstExample{display:block;margin:0;font-size:1em}
+ .firstExample .votingGrid span{font-size:17px}
+ .firstCount{display:flex;align-items:center;gap:1.1em;padding:0;margin-top:.46em;border:0;font-size:17px}
+ .firstCount b{font-size:1.4em}
+ body header button[data-a=about]::after,body header button[data-a=about]::before{content:none!important}
+ body header button[data-a=about]{font-size:14px}
+ .mode-teach footer .nav .primary{max-width:70vw;white-space:normal}
+}
+
+</style></head>
 <body data-role="teacher"><div id="notice" role="alert"></div><div id="app"><div class="joinbox">連接課堂中…</div></div><dialog id="pop"></dialog>
-<script id="data" type="application/json">{"pages":[{"section":0,"d":1,"title":"電腦怎樣處理資料？","kind":"home","ask":"請學生用代號加入，說明講解時望大屏幕，看到「輪到你」才操作。","start":0,"num":1},{"section":0,"d":1,"title":"甚麼是電腦？","kind":"teach","term":"執行程式指令","info":"電腦是能按照程式指令處理數據的電子設備。","art":"desk","cap":"電腦能依指令計算全班的平均分。","ask":"紙本計分簿也能記下分數。它能自己依照指令計算嗎？","start":1,"num":2},{"section":0,"d":1,"title":"智能手機也是電腦","kind":"teach","term":"判斷的依據","info":"手機能執行應用程式，接收和處理數據。","art":"phone","cap":"相機程式能調整亮度，然後儲存照片。","ask":"如果手機沒有實體鍵盤，還能輸入甚麼資料？","start":2,"num":3},{"section":0,"d":2,"title":"哪些裝置能執行程式？","kind":"match","action":"把每件物品分到適當的一組。","criterion":"每行選一項，完成全部配對後提交。","rows":["智能手機","紙本筆記簿","手提電腦"],"options":["能執行程式","不能執行程式"],"key":[0,1,0],"reason":"智能手機和手提電腦都能執行程式。紙本筆記簿可以記錄資料，卻不會自行運算。","extra":"再舉一件能執行程式、外形卻不像桌上電腦的裝置。","start":3,"num":4,"qid":0},{"section":0,"d":1,"title":"數據和資訊","kind":"teach","term":"資料經過處理","info":"每位學生的回答是原始數據。把回答整理成統計圖，就能看出全班的情況。","art":"pie","cap":"模擬調查　20 人之中有 12 人答「會」。","ask":"如果只見到一個「會」字，能知道全班的情況嗎？","start":5,"num":5},{"section":0,"d":2,"title":"記憶體和儲存裝置","kind":"teach","term":"暫存與長期保存","info":"記憶體（RAM）暫存工作資料，斷電後內容會消失。固態硬碟（SSD）可長期保留已儲存的檔案。","art":"memory","cap":"開啟報告時需要 RAM，儲存報告時可以寫入 SSD。","ask":"想明天繼續修改，離開前要做甚麼？","start":6,"num":6},{"section":0,"d":3,"title":"下課前，檔案放在哪裏？","kind":"match","action":"假設只有 RAM 及 SSD，並已關閉自動儲存。為每項工作找出合適的部件。","criterion":"每行選一項，完成全部配對後提交。","rows":["暫存正在編輯的內容","保留已儲存的報告","關機後仍保存的照片"],"options":["記憶體 RAM","固態硬碟 SSD"],"key":[0,1,1],"reason":"RAM 暫存工作中的資料。要關機後仍然找得到檔案，就要把它儲存到 SSD 等儲存裝置。","extra":"向同桌解釋只把文件留在畫面上，有甚麼風險。","start":8,"num":7,"qid":1},{"section":1,"d":1,"title":"輸入是甚麼？","kind":"teach","term":"資料進入電腦","info":"輸入設備把資料或指令送入電腦。判斷時，先找出電腦收到甚麼。","art":"keys","cap":"鍵盤送入文字，滑鼠送入位置和點擊訊號。","ask":"用滑鼠點選「開啟」時，電腦收到甚麼？","start":11,"num":8},{"section":1,"d":1,"title":"取得圖像的兩種方式","kind":"teach","term":"掃描器和攝像頭","info":"掃描器讀取平放的文件。攝像頭可連續擷取即時影像。","art":"capture","cap":"保存紙本圖畫、參加視像會議，各適合用哪一種？","ask":"兩者送入電腦的資料有甚麼相同？","start":12,"num":9},{"section":1,"d":2,"title":"替校園電視台選設備","kind":"match","action":"每件設備用一次。配對後，說出它送入電腦的資料。","criterion":"每行選一項，完成全部配對後提交。","rows":["直播運動會畫面","收錄旁白","逐頁掃描舊校刊"],"options":["掃描器","麥克風","攝像頭"],"key":[2,1,0],"reason":"攝像頭擷取即時影像，麥克風接收聲音，掃描器將紙本圖文數碼化。","extra":"若要替片段打上字幕，還會用到哪一件輸入設備？","start":13,"num":10,"qid":2},{"section":1,"d":2,"title":"同一塊觸控螢幕","kind":"teach","term":"看資料的方向","info":"觸控感應器接收你的點選。顯示器把畫面呈現給你。","art":"tap","cap":"手指點選「會」，手機顯示「已收到」。","ask":"請學生以手勢指出兩次資料流動的方向。","start":15,"num":11},{"section":1,"d":2,"title":"哪一次是輸入？","kind":"match","action":"看清動作，逐行判斷資料的方向。","criterion":"每行選一項，完成全部配對後提交。","rows":["點選「會」","看見「已收到」","滑動手指放大相片","螢幕顯示放大後的相片"],"options":["輸入","輸出"],"key":[0,1,0,1],"reason":"點選和滑動把操作送入手機。顯示文字和相片則把結果呈現給人看。","extra":"向同桌解釋為甚麼觸控螢幕可以屬於兩類設備。","start":17,"num":12,"qid":3},{"section":1,"d":1,"title":"麥克風接收甚麼？","kind":"teach","term":"收音","info":"麥克風把聲音轉成訊號，供電腦接收。","art":"mic","cap":"聲音的強弱會令訊號改變。","ask":"請一位學生說「手機調查」。麥克風有沒有決定要寫哪四個字？","start":19,"num":13},{"section":1,"d":1,"title":"從聲音到文字","kind":"teach","term":"語音識別","info":"語音識別程式分析聲音訊號，辨認說話內容，轉成文字或指令。","art":"voice","cap":"同音字需要根據前後文判斷。","ask":"聽到「閱讀」的讀音，程式可能寫成甚麼？","start":20,"num":14},{"section":1,"d":3,"title":"完成一次語音輸入","kind":"order","action":"把說話變成螢幕上的文字。從第一個動作開始排列。","criterion":"依次點選全部步驟，可按已排好的步驟撤回。","rows":[],"options":["螢幕顯示文字","程式辨認字詞","麥克風收音"],"key":[2,1,0],"reason":"麥克風先收音，程式才可辨認字詞，最後由螢幕顯示。","extra":"說「閱讀」卻出現「月讀」，你會先檢查哪個步驟？","start":21,"num":15,"qid":4},{"section":2,"d":1,"title":"中央處理器 CPU","kind":"teach","term":"執行指令","info":"中央處理器負責執行程式指令和處理數據。","art":"cpu","cap":"CPU 是 Central Processing Unit 的簡稱。","ask":"輸入兩個數字後，哪個部件執行加法指令？","start":24,"num":16},{"section":2,"d":1,"title":"誰安排工作？","kind":"teach","term":"控制單元（CU）","info":"控制單元解讀指令，協調各部件的工作。","art":"control","cap":"按下加號後，控制單元安排執行加法。","ask":"請一位學生發出「把兩數相加」的指令，暫時不要計算。","start":25,"num":17},{"section":2,"d":1,"title":"誰負責計算？","kind":"teach","term":"算術邏輯單元（ALU）","info":"算術邏輯單元可以做加法，也能比較兩個數的大小。","art":"alu","cap":"6 ＋ 2 ＝ 8　　6 大於 2","ask":"再請另一位學生負責計算。兩人的工作有甚麼不同？","start":26,"num":18},{"section":2,"d":2,"title":"CPU 內的分工","kind":"match","action":"判斷每項工作由哪個單元負責。","criterion":"每行選一項，完成全部配對後提交。","rows":["解讀加法指令","計算 6 加 2","比較兩個數的大小"],"options":["控制單元","算術邏輯單元"],"key":[0,1,1],"reason":"控制單元協調工作。計算與比較都由算術邏輯單元執行。","extra":"「安排做加法」和「做加法」有甚麼分別？","start":27,"num":19,"qid":5},{"section":2,"d":1,"title":"快速取用與傳送","kind":"teach","term":"快取記憶體和匯流排","info":"快取記憶體暫存常用資料，方便 CPU 快速取得。匯流排是部件之間傳送數據和指令的通道。","art":"bus","cap":"一個暫存資料，一個傳送資料。","ask":"哪一個負責傳送？哪一個有助快速取得常用資料？","start":29,"num":20},{"section":2,"d":1,"title":"演算法","kind":"teach","term":"按明確步驟解決問題","info":"排序時，從未排列的數中找出最小的數，放到下一個位置，然後重複。","art":"sort","cap":"把 7、9、4 排成 4、7、9。","ask":"第一步找哪個數？第二步還有哪兩個數要比較？","start":30,"num":21},{"section":2,"d":2,"title":"把票數由小至大排列","kind":"order","action":"四個選項的票數如下。每次從餘下的票數中選最小的一個。","criterion":"依次點選全部步驟，可按已排好的步驟撤回。","rows":[],"options":["12 票","5 票","16 票","3 票"],"key":[3,1,0,2],"reason":"先選 3，再選 5，接着是 12，最後是 16。每次只比較尚未排好的數。","extra":"若新增一個 8 票的選項，它應放在哪兩個數之間？","start":31,"num":22,"qid":6},{"section":2,"d":2,"title":"指令正確，計算卻出錯","kind":"pick","action":"已確認控制單元正確安排了減法。要檢查執行減法的部件，應先查哪一個？","criterion":"選一項提交，準備向同桌說明理由。","rows":[],"options":["控制單元","算術邏輯單元","快取記憶體"],"key":[1],"reason":"算術邏輯單元執行減法。控制單元安排工作，快取記憶體暫存資料。","extra":"跟同桌輪流扮演「安排」及「執行」兩個角色。","hints":["控制單元安排運算，題目已確認這一步正確。","","快取負責暫存資料。請找出實際執行減法的部件。"],"start":33,"num":23,"qid":7},{"section":3,"d":1,"title":"輸出是甚麼？","kind":"teach","term":"電腦把結果交給人","info":"輸出設備將電腦處理後的結果，轉成我們看得到或聽得到的形式。","art":"screen","cap":"螢幕顯示「已收到」是一次輸出。","ask":"請指出電腦室內一件能輸出資訊的設備。","start":35,"num":24},{"section":3,"d":1,"title":"看見與聽見","kind":"teach","term":"視覺和聽覺輸出","info":"顯示器和投影機呈現畫面。揚聲器和耳機把訊號轉成聲音。","art":"sound","cap":"同一段影片可以同時有畫面和聲音。","ask":"如果只想讓一個人聽到提示，應用哪種設備？","start":36,"num":25},{"section":3,"d":1,"title":"把文件交到手上","kind":"teach","term":"列印輸出","info":"印表機把電子文件印在紙上。掃描器則把紙上的圖文送入電腦。","art":"printer","cap":"同一張紙，資料方向可以不同。","ask":"想把一張紙本畫作放進 Word，應用哪件設備？","start":37,"num":26},{"section":3,"d":2,"title":"校園廣播站的輸出","kind":"match","action":"每項工作選一件最合適的設備。","criterion":"每行選一項，完成全部配對後提交。","rows":["禮堂全場收聽廣播","把報告印成紙本","放大簡報給全班觀看"],"options":["印表機","投影機","揚聲器"],"key":[2,0,1],"reason":"聲音由揚聲器播放，紙本由印表機印出，投影機把畫面放大。","extra":"如果電腦要接收主持人的聲音，會改用甚麼？","start":38,"num":27,"qid":8},{"section":3,"d":2,"title":"從操作到結果","kind":"teach","term":"輸入和處理","info":"輸入是送入資料或指令。處理是按照指令計算、比較或轉換資料。","art":"bold","cap":"在 Word 選取標題，按下粗體按鈕。","ask":"電腦收到甚麼指令？它要改變文字的內容還是格式？","start":40,"num":28},{"section":3,"d":1,"title":"看見改變","kind":"teach","term":"處理和輸出","info":"Word 先改變所選文字的格式，再由顯示器呈現加粗的標題。","art":"word","cap":"標題的字沒有改變，字型粗細改變了。","ask":"只按下粗體按鈕，能否立即取得紙本？","start":42,"num":29},{"section":3,"d":3,"title":"排好格式再列印","kind":"order","action":"小晴要把標題改為粗體，先預覽，確認後才交紙本。按指定先後排列。","criterion":"依次點選全部步驟，可按已排好的步驟撤回。","rows":[],"options":["螢幕顯示粗體標題","選取標題並按粗體","印表機印出報告","Word 套用粗體格式"],"key":[1,3,0,2],"reason":"先輸入指令，再處理格式。預覽和列印都屬於輸出。","extra":"找出最後兩步的共同點，並指出輸出形式的分別。","start":43,"num":30,"qid":9},{"section":4,"d":1,"title":"輸入、處理、輸出","kind":"teach","term":"IPO 模型","info":"Input、Processing、Output 分別指輸入、處理和輸出。每一步只回答一個問題。","art":"ipo","cap":"收到甚麼？做了甚麼？結果是甚麼？","ask":"請學生用剛才的 Word 例子，依次說出三步。","start":46,"num":31},{"section":4,"d":2,"title":"平均分怎樣得來？","kind":"teach","term":"由數據得到結果","info":"輸入 70 和 90。程式計算兩個分數的平均值，螢幕顯示結果。","art":"avg","cap":"（70 ＋ 90）÷ 2 ＝ 80","ask":"請學生指出算式中的 2 代表甚麼。","start":47,"num":32},{"section":4,"d":1,"title":"先讀懂問卷","kind":"teach","term":"總人數和選擇人數","info":"每格代表一份回答。綠色表示選「會」，其餘表示選「不會」。","art":"poll","cap":"模擬問卷共 20 份。先數有幾格綠色。","ask":"分母用總人數，還是只用答「會」的人數？","start":49,"num":33},{"section":4,"d":2,"title":"把人數轉成百分比","kind":"teach","term":"求比例","info":"答「會」的人數除以總人數，得到比例，再寫成百分比。","art":"ratio","cap":"12 ÷ 20 ＝ 0.6 ＝ 60%","ask":"若改為 15 人，總人數會跟着改變嗎？","start":50,"num":34},{"section":4,"d":3,"title":"試改問卷人數","kind":"lab","action":"拖動滑桿，分別把答「會」的人數調到 8 和 15，記下兩次預測。","criterion":"到達兩個指定人數，填完兩個百分比後提交。","rows":["8 人佔全班","15 人佔全班"],"options":[],"key":[40,75],"reason":"總人數都是 20。8 ÷ 20 是 40%，15 ÷ 20 是 75%。","extra":"比較兩次結果，指出哪個數保持不變。","start":52,"num":35,"qid":10},{"section":4,"d":3,"title":"換一班，再驗算","kind":"numbers","action":"另一班交回 25 份問卷，10 人選「會」。填好算式和顯示結果。","criterion":"填入三個整數，百分比一欄不用輸入 %。","rows":["答「會」的人數","總人數","螢幕顯示的百分比"],"options":[],"key":[10,25,40],"reason":"分子是 10，分母是 25。10 ÷ 25 ＝ 0.4，即 40%。","extra":"再算 5 人佔 25 人多少，向同桌解釋為甚麼不再除以 20。","start":55,"num":36,"qid":11},{"section":5,"d":1,"title":"從關鍵字找資料","kind":"teach","term":"資料檢索","info":"檢索是按條件找出符合要求的資料。圖書館系統查找館藏資料庫，搜尋器則查找網頁索引。","art":"search","cap":"輸入相同關鍵字，兩個系統可以得到不同結果。","ask":"想找一本書在館內的位置，需要哪種結果？","start":58,"num":37},{"section":5,"d":2,"title":"核實身分","kind":"teach","term":"生物識別","info":"感應器先取得面部或指紋資料。系統抽取特徵，與已登記的特徵比對。","art":"face","cap":"只取得一張臉的影像，還未完成身分核實。","ask":"語音輸入想知道說了甚麼。解鎖想知道甚麼？","start":59,"num":38},{"section":5,"d":1,"title":"指紋解鎖的關鍵一步","kind":"pick","action":"手機要確認使用者身分。下列哪一步屬於處理？","criterion":"選一項提交，準備向同桌說明理由。","rows":[],"options":["感應器讀取指紋","螢幕顯示解鎖成功","比對兩組指紋特徵"],"key":[2],"reason":"讀取是輸入，比對是處理，顯示結果才是輸出。","extra":"哪個動作決定是否通過驗證？","hints":["讀取是收集資料，還沒有判斷是否相符。","顯示結果時，身分判斷已完成。",""],"start":61,"num":39,"qid":12},{"section":5,"d":1,"title":"由圖書館到超市","kind":"teach","term":"查找相符的紀錄","info":"圖書館會用書籍編號查館藏。超市收銀系統也需要識別商品。","art":"scan","cap":"想一想，掃描器和收銀系統分別做了甚麼。","ask":"下一頁請獨立完成三格，不要先說出答案。","start":62,"num":40},{"section":5,"d":3,"title":"掃一下條碼，價錢從哪裏來？","kind":"write","action":"收銀員掃描餅乾的條碼，螢幕顯示售價。每格寫一句，說清楚一個動作。","criterion":"填妥三格，每格至少四個字。提交後用示例核對。","rows":["輸入了甚麼？","系統怎樣處理？","輸出了甚麼？"],"options":[],"key":["掃描器讀取商品編號","系統按編號到資料庫查價","螢幕顯示售價"],"reason":"中間一格要寫出「按編號查價」這個動作。只寫 CPU 還未說清楚處理過程。","extra":"交換口述答案，看看同桌能否聽出三個不同動作。","start":63,"num":41,"qid":13},{"section":5,"d":2,"title":"換一種輸出方式","kind":"pick","action":"收銀系統沿用相同的商品編號和價目表，改為只在收據印出價錢。哪一個部分改變了？","criterion":"選一項提交，準備向同桌說明理由。","rows":[],"options":["輸出方式","查價方法","輸入資料"],"key":[0],"reason":"商品編號和查價方法都沒變。輸出由螢幕顯示改成列印收據。","extra":"口頭舉出另一個只改變輸出方式的例子。","hints":["","同一個系統沿用原來的價目表。","商品編號沒有改變。"],"start":66,"num":42,"qid":14},{"section":5,"d":1,"title":"說清楚「處理」","kind":"teach","term":"用動詞描述工作","info":"以超市為例，處理是「按商品編號查價」。寫出電腦的名稱或部件，仍未交代它做了甚麼。","art":"price","cap":"比較、計算、排序、檢索，都是可以描述處理的動詞。","ask":"請學生檢查自己的第二格，再解釋最容易混淆的地方。","start":68,"num":43},{"section":5,"d":1,"title":"我的課堂紀錄","kind":"end","ask":"檢視提交情況。提醒學生查看未交項目，教師回到相應頁面處理，最後匯出紀錄。","start":69,"num":44}],"chapters":["認識電腦","輸入資料","處理數據","輸出結果","分析問卷","生活應用"]}</script>
+<script id="data" type="application/json">{"pages":[{"section":0,"d":1,"title":"電腦怎樣處理資料？","kind":"home","ask":"請學生用代號加入，說明講解時望大屏幕，看到「課堂練習」才操作。","start":0,"num":1},{"section":0,"d":1,"title":"甚麼是電腦？","kind":"teach","term":"執行程式指令","info":"電腦是能按照程式指令處理數據的電子設備。","art":"desk","cap":"電腦能依指令計算全班的平均分。","ask":"紙本計分簿也能記下分數。它能自己依照指令計算嗎？","start":1,"num":2},{"section":0,"d":1,"title":"智能手機也是電腦","kind":"teach","term":"判斷的依據","info":"手機能執行應用程式，接收和處理數據。","art":"phone","cap":"相機程式能調整亮度，然後儲存照片。","ask":"如果手機沒有實體鍵盤，還能輸入甚麼資料？","start":2,"num":3},{"section":0,"d":2,"title":"哪些裝置能執行程式？","kind":"match","action":"把每件物品分到適當的一組。","criterion":"每行選一項，完成全部配對後提交。","rows":["智能手機","紙本筆記簿","手提電腦"],"options":["能執行程式","不能執行程式"],"key":[0,1,0],"reason":"智能手機和手提電腦都能執行程式。紙本筆記簿可以記錄資料，卻不會自行運算。","extra":"再舉一件能執行程式、外形卻不像桌上電腦的裝置。","start":3,"num":4,"qid":0},{"section":0,"d":1,"title":"數據和資訊","kind":"teach","term":"資料經過處理","info":"每位學生的回答是原始數據。把回答整理成統計圖，就能看出全班的情況。","art":"pie","cap":"模擬調查　20 人之中有 12 人答「會」。","ask":"如果只見到一個「會」字，能知道全班的情況嗎？","start":5,"num":5},{"section":0,"d":2,"title":"記憶體和儲存裝置","kind":"teach","term":"暫存與長期保存","info":"記憶體（RAM）暫存工作資料，斷電後內容會消失。固態硬碟（SSD）可長期保留已儲存的檔案。","art":"memory","cap":"開啟報告時需要 RAM，儲存報告時可以寫入 SSD。","ask":"想明天繼續修改，離開前要做甚麼？","start":6,"num":6},{"section":0,"d":3,"title":"下課前，檔案放在哪裏？","kind":"match","action":"假設只有 RAM 及 SSD，並已關閉自動儲存。為每項工作找出合適的部件。","criterion":"每行選一項，完成全部配對後提交。","rows":["暫存正在編輯的內容","保留已儲存的報告","關機後仍保存的照片"],"options":["記憶體 RAM","固態硬碟 SSD"],"key":[0,1,1],"reason":"RAM 暫存工作中的資料。要關機後仍然找得到檔案，就要把它儲存到 SSD 等儲存裝置。","extra":"向同桌解釋只把文件留在畫面上，有甚麼風險。","start":8,"num":7,"qid":1},{"section":1,"d":1,"title":"輸入是甚麼？","kind":"teach","term":"資料進入電腦","info":"輸入設備把資料或指令送入電腦。判斷時，先找出電腦收到甚麼。","art":"keys","cap":"鍵盤送入文字，滑鼠送入位置和點擊訊號。","ask":"用滑鼠點選「開啟」時，電腦收到甚麼？","start":11,"num":8},{"section":1,"d":1,"title":"取得圖像的兩種方式","kind":"teach","term":"掃描器和攝像頭","info":"掃描器讀取平放的文件。攝像頭可連續擷取即時影像。","art":"capture","cap":"保存紙本圖畫、參加視像會議，各適合用哪一種？","ask":"兩者送入電腦的資料有甚麼相同？","start":12,"num":9},{"section":1,"d":2,"title":"替校園電視台選設備","kind":"match","action":"每件設備用一次。配對後，說出它送入電腦的資料。","criterion":"每行選一項，完成全部配對後提交。","rows":["直播運動會畫面","收錄旁白","逐頁掃描舊校刊"],"options":["掃描器","麥克風","攝像頭"],"key":[2,1,0],"reason":"攝像頭擷取即時影像，麥克風接收聲音，掃描器將紙本圖文數碼化。","extra":"若要替片段打上字幕，還會用到哪一件輸入設備？","start":13,"num":10,"qid":2},{"section":1,"d":2,"title":"同一塊觸控螢幕","kind":"teach","term":"看資料的方向","info":"觸控感應器接收你的點選。顯示器把畫面呈現給你。","art":"tap","cap":"手指點選「會」，手機顯示「已收到」。","ask":"請學生以手勢指出兩次資料流動的方向。","start":15,"num":11},{"section":1,"d":2,"title":"哪一次是輸入？","kind":"match","action":"看清動作，逐行判斷資料的方向。","criterion":"每行選一項，完成全部配對後提交。","rows":["點選「會」","看見「已收到」","滑動手指放大相片","螢幕顯示放大後的相片"],"options":["輸入","輸出"],"key":[0,1,0,1],"reason":"點選和滑動把操作送入手機。顯示文字和相片則把結果呈現給人看。","extra":"向同桌解釋為甚麼觸控螢幕可以屬於兩類設備。","start":17,"num":12,"qid":3},{"section":1,"d":1,"title":"麥克風接收甚麼？","kind":"teach","term":"收音","info":"麥克風把聲音轉成訊號，供電腦接收。","art":"mic","cap":"聲音的強弱會令訊號改變。","ask":"請一位學生說「手機調查」。麥克風有沒有決定要寫哪四個字？","start":19,"num":13},{"section":1,"d":1,"title":"從聲音到文字","kind":"teach","term":"語音識別","info":"語音識別程式分析聲音訊號，辨認說話內容，轉成文字或指令。","art":"voice","cap":"同音字需要根據前後文判斷。","ask":"聽到「閱讀」的讀音，程式可能寫成甚麼？","start":20,"num":14},{"section":1,"d":3,"title":"完成一次語音輸入","kind":"order","action":"把說話變成螢幕上的文字。從第一個動作開始排列。","criterion":"依次點選全部步驟，可按已排好的步驟撤回。","rows":[],"options":["螢幕顯示文字","程式辨認字詞","麥克風收音"],"key":[2,1,0],"reason":"麥克風先收音，程式才可辨認字詞，最後由螢幕顯示。","extra":"說「閱讀」卻出現「月讀」，你會先檢查哪個步驟？","start":21,"num":15,"qid":4},{"section":2,"d":1,"title":"中央處理器 CPU","kind":"teach","term":"執行指令","info":"中央處理器負責執行程式指令和處理數據。","art":"cpu","cap":"CPU 是 Central Processing Unit 的簡稱。","ask":"輸入兩個數字後，哪個部件執行加法指令？","start":24,"num":16},{"section":2,"d":1,"title":"誰安排工作？","kind":"teach","term":"控制單元（CU）","info":"控制單元解讀指令，協調各部件的工作。","art":"control","cap":"按下加號後，控制單元安排執行加法。","ask":"請一位學生發出「把兩數相加」的指令，暫時不要計算。","start":25,"num":17},{"section":2,"d":1,"title":"誰負責計算？","kind":"teach","term":"算術邏輯單元（ALU）","info":"算術邏輯單元可以做加法，也能比較兩個數的大小。","art":"alu","cap":"6 ＋ 2 ＝ 8　　6 大於 2","ask":"再請另一位學生負責計算。兩人的工作有甚麼不同？","start":26,"num":18},{"section":2,"d":2,"title":"CPU 內的分工","kind":"match","action":"判斷每項工作由哪個單元負責。","criterion":"每行選一項，完成全部配對後提交。","rows":["解讀加法指令","計算 6 加 2","比較兩個數的大小"],"options":["控制單元","算術邏輯單元"],"key":[0,1,1],"reason":"控制單元協調工作。計算與比較都由算術邏輯單元執行。","extra":"「安排做加法」和「做加法」有甚麼分別？","start":27,"num":19,"qid":5},{"section":2,"d":1,"title":"快速取用與傳送","kind":"teach","term":"快取記憶體和匯流排","info":"快取記憶體暫存常用資料，方便 CPU 快速取得。匯流排是部件之間傳送數據和指令的通道。","art":"bus","cap":"一個暫存資料，一個傳送資料。","ask":"哪一個負責傳送？哪一個有助快速取得常用資料？","start":29,"num":20},{"section":2,"d":1,"title":"演算法","kind":"teach","term":"按明確步驟解決問題","info":"排序時，從未排列的數中找出最小的數，放到下一個位置，然後重複。","art":"sort","cap":"把 7、9、4 排成 4、7、9。","ask":"第一步找哪個數？第二步還有哪兩個數要比較？","start":30,"num":21},{"section":2,"d":2,"title":"把票數由小至大排列","kind":"order","action":"四個選項的票數如下。每次從餘下的票數中選最小的一個。","criterion":"依次點選全部步驟，可按已排好的步驟撤回。","rows":[],"options":["12 票","5 票","16 票","3 票"],"key":[3,1,0,2],"reason":"先選 3，再選 5，接着是 12，最後是 16。每次只比較尚未排好的數。","extra":"若新增一個 8 票的選項，它應放在哪兩個數之間？","start":31,"num":22,"qid":6},{"section":2,"d":2,"title":"指令正確，計算卻出錯","kind":"pick","action":"已確認控制單元正確安排了減法。要檢查執行減法的部件，應先查哪一個？","criterion":"選一項提交，準備向同桌說明理由。","rows":[],"options":["控制單元","算術邏輯單元","快取記憶體"],"key":[1],"reason":"算術邏輯單元執行減法。控制單元安排工作，快取記憶體暫存資料。","extra":"跟同桌輪流扮演「安排」及「執行」兩個角色。","hints":["控制單元安排運算，題目已確認這一步正確。","","快取負責暫存資料。請找出實際執行減法的部件。"],"start":33,"num":23,"qid":7},{"section":3,"d":1,"title":"輸出是甚麼？","kind":"teach","term":"電腦把結果交給人","info":"輸出設備將電腦處理後的結果，轉成我們看得到或聽得到的形式。","art":"screen","cap":"螢幕顯示「已收到」是一次輸出。","ask":"請指出電腦室內一件能輸出資訊的設備。","start":35,"num":24},{"section":3,"d":1,"title":"看見與聽見","kind":"teach","term":"視覺和聽覺輸出","info":"顯示器和投影機呈現畫面。揚聲器和耳機把訊號轉成聲音。","art":"sound","cap":"同一段影片可以同時有畫面和聲音。","ask":"如果只想讓一個人聽到提示，應用哪種設備？","start":36,"num":25},{"section":3,"d":1,"title":"把文件交到手上","kind":"teach","term":"列印輸出","info":"印表機把電子文件印在紙上。掃描器則把紙上的圖文送入電腦。","art":"printer","cap":"同一張紙，資料方向可以不同。","ask":"想把一張紙本畫作放進 Word，應用哪件設備？","start":37,"num":26},{"section":3,"d":2,"title":"校園廣播站的輸出","kind":"match","action":"每項工作選一件最合適的設備。","criterion":"每行選一項，完成全部配對後提交。","rows":["禮堂全場收聽廣播","把報告印成紙本","放大簡報給全班觀看"],"options":["印表機","投影機","揚聲器"],"key":[2,0,1],"reason":"聲音由揚聲器播放，紙本由印表機印出，投影機把畫面放大。","extra":"如果電腦要接收主持人的聲音，會改用甚麼？","start":38,"num":27,"qid":8},{"section":3,"d":2,"title":"從操作到結果","kind":"teach","term":"輸入和處理","info":"輸入是送入資料或指令。處理是按照指令計算、比較或轉換資料。","art":"bold","cap":"在 Word 選取標題，按下粗體按鈕。","ask":"電腦收到甚麼指令？它要改變文字的內容還是格式？","start":40,"num":28},{"section":3,"d":1,"title":"看見改變","kind":"teach","term":"處理和輸出","info":"Word 先改變所選文字的格式，再由顯示器呈現加粗的標題。","art":"word","cap":"標題的字沒有改變，字型粗細改變了。","ask":"只按下粗體按鈕，能否立即取得紙本？","start":42,"num":29},{"section":3,"d":3,"title":"排好格式再列印","kind":"order","action":"小晴要把標題改為粗體，先預覽，確認後才交紙本。按指定先後排列。","criterion":"依次點選全部步驟，可按已排好的步驟撤回。","rows":[],"options":["螢幕顯示粗體標題","選取標題並按粗體","印表機印出報告","Word 套用粗體格式"],"key":[1,3,0,2],"reason":"先輸入指令，再處理格式。預覽和列印都屬於輸出。","extra":"找出最後兩步的共同點，並指出輸出形式的分別。","start":43,"num":30,"qid":9},{"section":4,"d":1,"title":"輸入、處理、輸出","kind":"teach","term":"IPO 模型","info":"Input、Processing、Output 分別指輸入、處理和輸出。每一步只回答一個問題。","art":"ipo","cap":"收到甚麼？做了甚麼？結果是甚麼？","ask":"請學生用剛才的 Word 例子，依次說出三步。","start":46,"num":31},{"section":4,"d":2,"title":"平均分怎樣得來？","kind":"teach","term":"由數據得到結果","info":"輸入 70 和 90。程式計算兩個分數的平均值，螢幕顯示結果。","art":"avg","cap":"（70 ＋ 90）÷ 2 ＝ 80","ask":"請學生指出算式中的 2 代表甚麼。","start":47,"num":32},{"section":4,"d":1,"title":"先讀懂問卷","kind":"teach","term":"總人數和選擇人數","info":"每格代表一份回答。綠色表示選「會」，其餘表示選「不會」。","art":"poll","cap":"模擬問卷共 20 份。先數有幾格綠色。","ask":"分母用總人數，還是只用答「會」的人數？","start":49,"num":33},{"section":4,"d":2,"title":"把人數轉成百分比","kind":"teach","term":"求比例","info":"答「會」的人數除以總人數，得到比例，再寫成百分比。","art":"ratio","cap":"12 ÷ 20 ＝ 0.6 ＝ 60%","ask":"若改為 15 人，總人數會跟着改變嗎？","start":50,"num":34},{"section":4,"d":3,"title":"試改問卷人數","kind":"lab","action":"拖動滑桿，分別把答「會」的人數調到 8 和 15，記下兩次預測。","criterion":"到達兩個指定人數，填完兩個百分比後提交。","rows":["8 人佔全班","15 人佔全班"],"options":[],"key":[40,75],"reason":"總人數都是 20。8 ÷ 20 是 40%，15 ÷ 20 是 75%。","extra":"比較兩次結果，指出哪個數保持不變。","start":52,"num":35,"qid":10},{"section":4,"d":3,"title":"換一班，再驗算","kind":"numbers","action":"另一班交回 25 份問卷，10 人選「會」。填好算式和顯示結果。","criterion":"填入三個整數，百分比一欄不用輸入 %。","rows":["答「會」的人數","總人數","螢幕顯示的百分比"],"options":[],"key":[10,25,40],"reason":"分子是 10，分母是 25。10 ÷ 25 ＝ 0.4，即 40%。","extra":"再算 5 人佔 25 人多少，向同桌解釋為甚麼不再除以 20。","start":55,"num":36,"qid":11},{"section":5,"d":1,"title":"從關鍵字找資料","kind":"teach","term":"資料檢索","info":"檢索是按條件找出符合要求的資料。圖書館系統查找館藏資料庫，搜尋器則查找網頁索引。","art":"search","cap":"輸入相同關鍵字，兩個系統可以得到不同結果。","ask":"想找一本書在館內的位置，需要哪種結果？","start":58,"num":37},{"section":5,"d":2,"title":"核實身分","kind":"teach","term":"生物識別","info":"感應器先取得面部或指紋資料。系統抽取特徵，與已登記的特徵比對。","art":"face","cap":"只取得一張臉的影像，還未完成身分核實。","ask":"語音輸入想知道說了甚麼。解鎖想知道甚麼？","start":59,"num":38},{"section":5,"d":1,"title":"指紋解鎖的關鍵一步","kind":"pick","action":"手機要確認使用者身分。下列哪一步屬於處理？","criterion":"選一項提交，準備向同桌說明理由。","rows":[],"options":["感應器讀取指紋","螢幕顯示解鎖成功","比對兩組指紋特徵"],"key":[2],"reason":"讀取是輸入，比對是處理，顯示結果才是輸出。","extra":"哪個動作決定是否通過驗證？","hints":["讀取是收集資料，還沒有判斷是否相符。","顯示結果時，身分判斷已完成。",""],"start":61,"num":39,"qid":12},{"section":5,"d":1,"title":"由圖書館到超市","kind":"teach","term":"查找相符的紀錄","info":"圖書館會用書籍編號查館藏。超市收銀系統也需要識別商品。","art":"scan","cap":"想一想，掃描器和收銀系統分別做了甚麼。","ask":"下一頁請獨立完成三格，不要先說出答案。","start":62,"num":40},{"section":5,"d":3,"title":"掃一下條碼，價錢從哪裏來？","kind":"write","action":"收銀員掃描餅乾的條碼，螢幕顯示售價。每格寫一句，說清楚一個動作。","criterion":"填妥三格，每格至少四個字。提交後用示例核對。","rows":["輸入了甚麼？","系統怎樣處理？","輸出了甚麼？"],"options":[],"key":["掃描器讀取商品編號","系統按編號到資料庫查價","螢幕顯示售價"],"reason":"中間一格要寫出「按編號查價」這個動作。只寫 CPU 還未說清楚處理過程。","extra":"交換口述答案，看看同桌能否聽出三個不同動作。","start":63,"num":41,"qid":13},{"section":5,"d":2,"title":"換一種輸出方式","kind":"pick","action":"收銀系統沿用相同的商品編號和價目表，改為只在收據印出價錢。哪一個部分改變了？","criterion":"選一項提交，準備向同桌說明理由。","rows":[],"options":["輸出方式","查價方法","輸入資料"],"key":[0],"reason":"商品編號和查價方法都沒變。輸出由螢幕顯示改成列印收據。","extra":"口頭舉出另一個只改變輸出方式的例子。","hints":["","同一個系統沿用原來的價目表。","商品編號沒有改變。"],"start":66,"num":42,"qid":14},{"section":5,"d":1,"title":"說清楚「處理」","kind":"teach","term":"用動詞描述工作","info":"以超市為例，處理是「按商品編號查價」。寫出電腦的名稱或部件，仍未交代它做了甚麼。","art":"price","cap":"比較、計算、排序、檢索，都是可以描述處理的動詞。","ask":"請學生檢查自己的第二格，再解釋最容易混淆的地方。","start":68,"num":43},{"section":5,"d":1,"title":"我的課堂紀錄","kind":"end","ask":"檢視提交情況。提醒學生查看未交項目，教師回到相應頁面處理，最後匯出紀錄。","start":69,"num":44}],"chapters":["認識電腦","輸入資料","處理數據","輸出結果","分析問卷","生活應用"]}</script>
 <script src="../live.js"></script>
 <script>
 const ink='#1e293b',cream='#fbfcff',mint='#aee6d8',green='#5dc5aa',violet='#bcb5fa',sky='#9acbff',gold='#ffcc72',rose='#ff9d90'
@@ -790,6 +915,8 @@ function recordAnswer(z,a,old){
 
 const el=id=>document.getElementById(id),num=n=>String(n).padStart(2,'0')
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+chapters.splice(0,6,'電腦基本概念','輸入設備','電腦的處理過程','輸出設備','輸入、處理、輸出模型','生活中的電腦應用')
+pages[43].title='課堂總結'
 const tasks=pages.filter(z=>z.qid!=null)
 const iconsGroup={match:'分類配對',order:'排列步驟',pick:'判斷題',lab:'問卷實驗',numbers:'計算練習',write:'三格解說'}
 const courseKey='f2-firebase-lesson-v1.'+role,tokenKey=courseKey+'.session'
@@ -808,7 +935,7 @@ const nextBtn=text=>button('next',text,'primary')
 const backBtn=()=>button('prev',ic('back')+'<span class="hideS">上一頁</span>','','aria-label="上一頁"')
 const actButtons=()=>teacher?button('guide',ic('book')+'<span class="hideS">講稿</span>','ghost','aria-label="講稿"')+button('room',ic('room')+'<span class="num">'+room+'</span><span id="joined" class="hideS"></span>'):button('progress',ic('check')+'<span>'+total()+' / '+tasks.length+'</span>','saved','aria-label="我的練習"')+(student?'<b class="sid">'+esc(identity)+'</b>':'')
 function header(){
- const title=state.l===0?'課堂目錄':chapters[cur().section]
+ const title=cur().kind==='end'?'課堂總結':state.l===0?'課堂目錄':chapters[cur().section]
  return '<header><div class="row">'+brand+'<i class="divider"></i>'+button('toc',ic('menu')+title+ic('down'),'ghost','title="課堂目錄"')+'</div><div class="row">'+actButtons()+iconBtn('fs','fs','切換全螢幕')+'</div></header><div class="rail" aria-hidden="true">'+chapters.map((_,i)=>'<i class="'+(cur().section===i?'here':cur().section>i?'past':'')+'"></i>').join('')+'</div>'
 }
 function infoLine(){
@@ -820,10 +947,7 @@ function foot(custom='',mid=''){
  const side=student?'<span class="follow">'+ic('screen')+'跟隨老師</span>':backBtn()+(end?button(teacher?'csv':'report',ic('download')+(teacher?'匯出全班紀錄':'下載紀錄'),'primary'):nextBtn(pages[state.l+1].qid!=null?'進入練習':'下一頁'))
  return '<footer><div class="row meta">'+infoLine()+'</div>'+mid+'<div class="row nav">'+(custom||side)+'</div></footer>'
 }
-function home(){
- const title='電腦怎樣<br>處理<span>資料</span>？'
- return '<section class="intro"><div class="welcome"><div class="headcopy"><h1>'+title+'</h1><div class="homeinfo">初二電腦　 /　 70 分鐘　 /　 6 個課題</div>'+(student?'<div class="summon">'+ic('screen')+'已入堂，等老師開始</div>':('<div class="row">'+nextBtn(teacher?'開始授課':'開始上課')+(solo&&resume?button('last','繼續第 '+(resume+1)+' 頁'):'')+'</div>'))+'</div><div class="heroart">'+starter()+'</div></div><section class="aims"><b>今日學習目標</b><div><strong>01</strong>辨認輸入和輸出設備</div><div><strong>02</strong>用三步解釋電腦怎樣處理資料</div></section></section><footer class="homefoot">'+(teacher?'<b>講解 35 分鐘　 /　 學生實作 35 分鐘</b>'+button('room','邀請學生加入'+ic('room')):student?'<b>講解時望大屏幕，看見「輪到你」再操作。</b><span>課室 '+room+'</span>':'<span>個人練習版　·　紀錄只保留在這個分頁。同步上課請用老師提供的課堂網址。</span>'+button('progress','我的練習'+ic('next'),'ghost'))+'</footer>'
-}
+function home(){return coverLecture()}
 // Each example has a question, a direct answer, and two teacher-controlled demonstrations.
 const oral={
 2:['要算平均分，還欠甚麼？','電腦已有三個分數。你要告訴它做甚麼？','還欠「計算平均分」的指令','電腦是按照程式指令處理數據的電子設備。這裏先把分數相加，再除以 3。','同一組分數，換個指令','求總分要把分數相加，結果是 240 分。','求平均分要再除以 3，結果是 80 分。','改求平均分','改求總分'],
@@ -993,30 +1117,198 @@ function blackboard(n,step,swap){
  default:throw Error('Missing scene '+n)
  }
 }
-const phase=()=>state.phase||0
-function stepTo(n){
- if(student||cur().kind!=='teach'||busy||n<0||n>2||n===phase())return
- move(state.l,false,n)
+const handoff={
+1:'「你哋喺問卷見到兩個選項，老師睇到嘅就係一張圖。兩者之間發生咗咩事？」',
+2:'「電腦可以依指令點人數。你頭先填問卷嗰部手機，又可唔可以做同樣嘅事？」',
+3:'「判斷一件物件係咪電腦，唔好淨係睇佢有冇個芒。用『執行程式』呢個準則試一試。」',
+4:'「紙簿同手機都記得低答案。咁要知道全班多數人點揀，我哋仲要做邊一步？」',
+5:'「有咗統計結果，我哋將佢寫入 Word 報告。打完兩段，突然停電，仲搵唔搵得返？」',
+6:'「跟住每一行，都要講得出關機之後份資料仲喺唔喺度。」',
+7:'「到呢度，我哋識分處理數據同儲存檔案。依家倒帶，睇吓第一個答案點樣入到部機。」',
+8:'「鍵盤可以送入文字。假如份問卷係紙本，點樣連個樣一齊送入去？」',
+9:'「假設你要幫校園電視台準備直播，收聲、影畫同掃描，逐樣揀。」',
+10:'「呢幾件設備各有用途。有冇一件設備可以同時負責輸入同輸出？」',
+11:'「下一題逐行睇動作，問自己資料係入緊部機，定係由部機出嚟。」',
+12:'「唔用手，改用口講，電腦最初收到嘅會係字，定係聲？」',
+13:'「收音收得好清楚，都有可能打錯字。大家聽吓『睇書』同『怕輸』。」',
+14:'「由開口講到見到文字，排返頭先經過嘅步驟。」',
+15:'「麥克風做完收音，程式先開始辨認。返到問卷，邊個執行點算答案嘅指令？」',
+16:'「將 CPU 放大睇，先搵邊個負責睇明條指令。」',
+17:'「工作安排好喇，咁實際負責相加同比較嘅又係邊個？」',
+18:'「見到『安排』同『計算』，分別指返兩個單元。」',
+19:'「知道邊個做之後，仲要知道工作用嘅資料擺喺邊，同點樣送到去。」',
+20:'「部件齊晒，都要有人寫清楚做嘢嘅先後次序。試吓排三個數字。」',
+21:'「照用頭先嗰套方法，今次要排四個票數。每揀一個就唔好再揀佢。」',
+22:'「頭先係步驟問題。假如步驟啱，做減法嗰陣計錯數，要檢查邊個部件？」',
+23:'「上半節記住兩句。資料由輸入設備進入，CPU 按程式指令處理。休息之後再睇結果點交畀人。」',
+24:'「有時部機用畫面話你知，有時係出一聲。假如靜音，仲有冇輸出？」',
+25:'「將份問卷報告交畀班主任，除咗開個畫面，仲可以印出嚟。」',
+26:'「依家諗你想觀眾收到啲乜，再揀合用嘅輸出設備。」',
+27:'「跟住返去大家學過嘅 Word。望住工具列個 B，由撳落去開始，逐步講。」',
+28:'「撳完之後，我哋見到個標題粗咗。改格式同顯示個格式，邊步係處理？」',
+29:'「將成個過程排一次，留意有兩次輸出。」',
+30:'「頭先嘅操作可以分成三步。依家用三個正式名稱記低，再套落其他工作。」',
+31:'「由熟悉嘅例子開始。兩個分數要計平均，處理嗰步可唔可以講得仔細啲？」',
+32:'「平均分除以分數嘅個數。返到問卷，先數清楚我哋一共有幾多份回答。」',
+33:'「兩班都係 12 人答『會』，咁兩班嘅比例係咪一定相同？」',
+34:'「啱啱改嘅係全班人數。今次固定 20 人，只改答『會』嘅人數。」',
+35:'「試完滑桿，收埋個圖。換成 25 人，自己填返條算式。」',
+36:'「處理嗰一步，我哋已經識講『計百分比』。如果要搵圖書館一本書，應該換咩動詞？」',
+37:'「搵書係查找。手機解鎖嗰陣，鏡頭影到一張面就夠唔夠？」',
+38:'「換成指紋，揀出真正做比對嗰一步。」',
+39:'「查找同埋比對都有用到已有嘅紀錄。借書同買嘢都要掃條碼，佢哋各自查緊乜？」',
+40:'「照住借書嘅例子，每格寫一句。中間嗰格一定要有動詞。」',
+41:'「如果收銀機照樣查價，但今次只印收據，三步裏面改咗邊步？」',
+42:'「講得出邊一步改咗，仲要講得出嗰一步實際做咩。試吓用一個動詞歸納。」',
+43:'「最後返到開頭嗰張圖，今次試吓唔睇筆記，用三句話教返同桌。」'
 }
-function phaseNav(){
- const at=phase()
- return '<div class="segments" role="group" aria-label="講解步驟">'+['提問','答案','示範'].map((t,i)=>student?'<span '+(at===i?'aria-current="step"':'')+'>'+t+'</span>':button('phase'+i,t,'','aria-pressed="'+(at===i)+'"')).join('')+'</div>'
+// Teacher-led edition. Existing page and exercise IDs remain stable for records and deep links.
+const openers={
+ 2:['60% 從哪裏來？','每位學生只選了「會」或「不會」。沒有人填過百分比，為甚麼統計圖會顯示 60%？','我們沿着一份回答，看看電腦怎樣得出這個數字。','先認識電腦'],
+ 8:['輸入設備','剛才我們把問卷報告存成檔案。現在回到填問卷的一刻。','學生點選「會」，觸控感應器把點選的位置送入手機。程式就知道他選了哪一項。','看鍵盤和滑鼠'],
+ 16:['電腦怎樣處理數據','手機收到了點選的訊號。要知道多少人答「會」，還要逐份判斷和計數。','程式訂下規則。中央處理器執行指令，每遇到一個「會」，就把人數加一。','認識 CPU'],
+ 24:['輸出設備','上半節，我們跟着一份回答進入電腦，看到程式如何點算人數。','現在把結果交給讀者。顯示器可以顯示統計圖，印表機可以把同一張圖印在紙上。','看提交後的回覆'],
+ 31:['輸入、處理、輸出','剛才在 Word 更改標題時，我們送入指令、改變格式，再看見結果。','這三步合稱 IPO 模型。把它用在問卷上，就能解釋開首的 60% 從何而來。','拆解 Word 的三步'],
+ 37:['同一個模型，不同的處理方法','計算百分比時，程式要做除法。如果在圖書館找一本書，中間還要做除法嗎？','要看工作的目的。搜尋要查找資料，解鎖要比對特徵。兩者都有輸入和輸出。','看一次搜尋']
+}
+const pauses=new Set([6,11,14,21,26,34,38])
+const lecture={
+ 2:['電腦按程式指令處理數據','電腦是能按程式指令處理數據的電子設備。先看頭五份問卷，請電腦點算有多少人答「會」。','回答是數據，點算是程式指定的工作。改為點算「不會」，結果就變成 2 人。'],
+ 3:['智能手機也是電腦','填問卷時，手機執行程式來記錄選項。拍照時，手機也能執行相機程式，按設定調整亮度。','判斷一件裝置能否處理數據，先看它能否執行程式。'],
+ 5:['數據和資訊','問卷上每個「會」或「不會」都是原始數據。整理後，才知道班上有多少人睡前會用手機。','20 人中有 12 人答「會」。從這項資訊可看出，答「會」的人超過一半。'],
+ 6:['記憶體和儲存裝置','編輯中的報告暫放在記憶體（RAM）。按下「儲存」後，檔案會寫入固態硬碟（SSD）。','斷電後 RAM 的內容會消失，SSD 仍保留上次儲存的版本。'],
+ 8:['輸入把資料或指令送入電腦','鍵盤送入按鍵訊號，滑鼠送入點擊訊號。程式按當時的操作決定怎樣回應。','在記事簿按 A 鍵可以輸入文字。點選「開啟」則發出指令。'],
+ 9:['圖像也可以輸入電腦','要保存一張紙本圖畫，可用掃描器。要直播畫畫的過程，攝像頭會連續擷取影像。','選設備時，先確定要取得的是一幅靜態圖像，還是連續的畫面。'],
+ 11:['觸控螢幕兼有兩種功能','感應器把點選位置送入手機，顯示器把系統的回覆呈現給人看。','點選是輸入。看見「已收到」是輸出。判斷時要跟着資料的方向。'],
+ 13:['麥克風接收聲音','麥克風把聲音轉成訊號。下圖記錄同一支麥克風、相同距離和設定下的兩次收音。','聲音較大時，波形的上下起伏較大。要知道說了甚麼，還要分析訊號。'],
+ 14:['語音識別把聲音轉為文字','麥克風負責收音。語音識別程式分析訊號，並利用前後文判斷合適的字。','「睇書」和「怕輸」的最後一個音相同。前面的詞語提供了選字的線索。'],
+ 16:['中央處理器（CPU）','中央處理器負責執行程式指令。以計算機為例，按鍵送入算式，CPU 執行加法。','顯示器把結果呈現出來。下一步放大 CPU，看看裏面的分工。'],
+ 17:['控制單元（CU）','控制單元解讀指令，並協調各部件工作。遇到加法指令，它會安排運算單元做加法。','把「安排工作」和「實際計算」分開看，便容易理解 CPU 的分工。'],
+ 18:['算術邏輯單元（ALU）','算術邏輯單元負責計算和比較。做加法會得到數值，比較兩個數的大小則會得到判斷結果。','統計問卷時，先判斷答案是否為「會」，再決定要不要加一。'],
+ 20:['資料的暫存和傳送','快取記憶體暫存常用的資料，讓 CPU 快速取用。匯流排負責在部件之間傳送資料。','可以把快取想成書桌上常用的書，把匯流排想成運送書本的通道。'],
+ 21:['演算法是一組明確的解題步驟','要把數字由小至大排列，可在餘下的數中選出最小的一個，放到下一個位置，再重複。','7、9、4 之中先取 4，然後取 7，最後取 9。換一組數，規則仍然適用。'],
+ 24:['系統的回覆也是輸出','輸出設備把處理結果呈現給人。按下「提交」只代表你發出了指令，還要看系統怎樣回覆。','螢幕顯示「已收到」才知道提交成功。「傳送失敗」同樣是輸出。'],
+ 25:['看得見和聽得到的輸出','顯示器和投影機呈現畫面，揚聲器和耳機播放聲音。同一段影片可以同時有兩種輸出。','把影片靜音後，聲音停止了，螢幕仍然在輸出畫面。'],
+ 26:['列印和掃描的方向相反','印表機把電子文件印在紙上。掃描器把紙上的圖文轉成電腦可以接收的資料。','由電腦到紙張是輸出。由紙張進入電腦是輸入。'],
+ 28:['按下粗體按鈕，送入一條指令','在 Word 先選取「班會紀錄」，再按工具列上的 B。程式收到的是更改格式的指令。','標題仍然是「班會紀錄」。若在鍵盤直接輸入 B，選取的文字就會被取代。'],
+ 29:['改變格式和顯示結果','Word 先把標題的粗體設定改為開啟，這是處理。顯示器呈現加粗的標題，這是輸出。','同一份文件可以先在螢幕預覽，再由印表機印出。'],
+ 31:['用 IPO 說明一次操作','輸入（Input）交代送入甚麼，處理（Processing）交代程式做甚麼，輸出（Output）交代結果怎樣呈現。','用完整句子說明中間一步，例如「Word 把選取的文字改為粗體」。'],
+ 32:['例一　計算平均分','輸入 70 和 90。程式先求出總分 160，再除以分數的個數 2。顯示器呈現平均分 80。','求平均分要除以分數的個數。計算問卷中答「會」的比例，要除以回答總數。'],
+ 33:['例二　整理全班的回答','每格代表一份問卷。把答「會」和「不會」的人分開點算，兩組人數加起來應等於問卷總數。','12 人答「會」，8 人答「不會」。要說明 12 人佔多少，還要知道一共有 20 人。'],
+ 34:['由人數計算百分比','把答「會」的人數除以全班人數，再寫成百分比。甲班 12 ÷ 20 得 0.6，即 60%。','乙班同樣有 12 人答「會」，全班卻有 30 人。12 ÷ 30 得 0.4，即 40%。'],
+ 37:['檢索就是按條件查找資料','在圖書館系統輸入「澳門」，程式在館藏紀錄中尋找符合條件的書籍。','同一關鍵字放入網上搜尋器，查找的範圍改為網頁索引，結果也會不同。'],
+ 38:['生物識別需要比對特徵','感應器取得人面或指紋資料。系統抽取特徵，跟預先登記的特徵比對，再決定是否解鎖。','拍攝人面是輸入。比對特徵才是處理。'],
+ 40:['條碼提供編號，系統按編號查找','圖書館借書時，掃描器先讀取館藏編號。系統用編號查找書名和借閱狀態。','超市付款也要掃描編號。把「借哪一本書」換成「商品售價是多少」，找出的資料便不同。'],
+ 43:['把「處理」說清楚','查找售價、比對特徵和計算比例，都是處理。解釋時，說出電腦對哪一項資料做了甚麼。','只說「CPU 處理」還欠一個動作。試說「系統按商品編號查出售價」。']
+}
+const linksToPractice={
+ 4:'判斷裝置能否執行程式',7:'用斷電後的情況分辨 RAM 和 SSD',10:'按聲音和影像選擇輸入設備',12:'跟着資料的方向判斷',15:'把收音、辨認和顯示連起來',19:'分清協調、計算和比較',22:'把同一套排序步驟用在票數上',23:'從分工找出可能出錯的環節',27:'按結果的形式選輸出設備',30:'把剛才的 Word 操作按次序排好',35:'固定總人數，只改變答「會」的人數',36:'換一個分母，驗算比例',39:'辨認由輸入到解鎖之間的處理',41:'仿照借書的例子，說明超市查價',42:'換了收據，哪一步也跟着改變？'
+}
+const speak={
+ 1:'「大家記唔記得填問卷嗰陣，只係撳咗一下『會』？但係老師收到嘅報告，點解會多咗個百分比？今日我哋就跟住呢一份回答，睇吓電腦中間做咗啲乜。」',
+ 2:'「暫時遮住後面十五份，淨係睇頭五份。『會』有幾多個？點算『不會』又會點？同一批數據，指令一轉，答案就變。」',
+ 8:'「假設大家手上都有一部手機。你點一下『會』，究竟有乜嘢入咗部機？」',
+ 16:'「收齊答案都未有結果。每見到一次『會』就加一，邊個負責照住呢句指令做？」',
+ 24:'「上半節講到電腦入面點樣計。依家假設佢計完，個畫面一直冇變，我哋知唔知結果？」',
+ 31:'「大家頭先做 Word，識講撳咗 B 同見到粗體，中間嗰步呢？將呢三件事套返落問卷，就係今日嘅重點。」',
+ 37:'「百分比識計喇。去圖書館搵書，係咪又係做除數？試吓換個動詞。」',
+ 43:'「我讀一句，大家幫我補一個動詞。超市按編號做乜？解鎖要做乜？返到問卷又要做乜？」',
+ 44:'「返到開頭嗰個 60%。如果今日有同學請假，你會點用三句說話講畀佢知，呢個數係點嚟？」'
+}
+
+
+const isProjection=false
+const checkIn=n=>!!openers[n]||pauses.has(n)
+const topStep=n=>checkIn(n)||n===44?1:0
+function responseSheet(n){
+ const tiles=Array.from('11010100111101011010').map((v,i)=>'<span class="'+(v==='1'?'yes':'no')+'">'+(v==='1'?'會':'不會')+'</span>').join('')
+ const bars='<div class="surveyBars"><div><strong>會</strong><div><i></i></div><b>60%</b></div><div><strong>不會</strong><div><i></i></div><b>40%</b></div></div>'
+ const table='<div class="votingGrid">'+tiles+'</div>'
+ const head='<figcaption>睡前會用手機嗎？</figcaption>'
+ const p=(body,label)=>'<figure class="sheetView">'+head+body+'<small>'+label+'　·　模擬問卷</small></figure>'
+ if(n===1)return p(table,'每格是一位學生的回答')
+ if(n===2||n===24)return p(bars,'全班共 20 份回答')
+ if(n===8)return p('<div class="answerLine"><b>會</b><span>不會</span></div><div class="where"><svg viewBox="0 0 32 36" fill="#fff" stroke="#142c4b" stroke-width="2.2" aria-hidden="true"><path d="M3 2 L27 20 L16 21 L21 31 L15 34 L10 23 L3 30 Z" stroke-linejoin="round"/></svg>點選第一項</div>','第 1 份回答')
+ if(n===16)return p('<table class="runningTotal"><thead><tr><th>問卷</th><th>回答</th><th>累計「會」</th></tr></thead><tbody><tr><td>第 1 份</td><td>會</td><td>1 人</td></tr><tr><td>第 2 份</td><td>會</td><td>2 人</td></tr><tr><td>第 3 份</td><td>不會</td><td>2 人</td></tr></tbody></table>','先看頭 3 份')
+ if(n===31)return p('<dl class="threeLines"><dt>輸入</dt><dd>20 份回答</dd><dt>處理</dt><dd>點算人數，計算比例</dd><dt>輸出</dt><dd>顯示「會」佔 60%</dd></dl>','問卷統計')
+ return '<figure class="sheetView verbs"><figcaption>電腦在做甚麼？</figcaption><dl class="threeLines"><dt>問卷統計</dt><dd>計算百分比</dd><dt>搜尋館藏</dt><dd>查找書籍</dd><dt>手機解鎖</dt><dd>比對特徵</dd></dl></figure>'
+}
+function coverLecture(){
+ const action=student?'<span class="follow">'+ic('screen')+'已入堂，請先看大屏幕</span>':nextBtn('開始講解')
+ const invitation=isProjection?'<span>投影講解　·　不收集作答</span>':teacher?button('room','邀請學生加入'+ic('room'),'ghost'):'<span>課堂練習時才需要操作電腦</span>'
+ return '<section class="lectern frontPage"><div class="written"><h1>電腦怎樣<br>處理資料？</h1><p>全班交回了 20 份手機使用問卷。</p><div class="objectives"><strong>今日學習目標</strong><ol><li>按資料方向分辨輸入和輸出設備。</li><li>用三個步驟解釋電腦怎樣得出結果。</li></ol></div></div>'+responseSheet(1)+'</section><footer class="coverFoot"><div class="row meta">'+infoLine()+'</div>'+invitation+'<div class="row nav">'+action+'</div></footer>'
+}
+const phase=()=>state.phase||0
+function stepTo(i){
+ if(student||busy||cur().kind!=='teach'||i<0||i>2||i===phase())return
+ move(state.l,false,i)
+}
+function flow(dir){
+ if(student||pop.open)return
+ if(busy){if(typeof turning!=='undefined'&&turning)queuedDirection=dir;return}
+ const z=cur()
+ if(z.kind==='end'){
+  if(phase()&&dir<0)return move(state.l,false,0)
+  if(dir>0)return phase()?undefined:move(state.l,false,1)
+ }
+ if(z.kind==='teach'){
+  if(dir>0&&phase()<topStep(z.num))return stepTo(1)
+  if(dir<0&&phase()>0)return stepTo(phase()===2?topStep(z.num):0)
+ }
+ if(isQ()&&dir>0&&teacher&&!shown)return reveal()
+ const target=pages[state.l+dir]
+ if(target)return move(state.l+dir,false,dir<0?topStep(target.num):0)
+}
+function demoControl(){
+ if(student||busy||cur().kind!=='teach')return
+ if(phase()===2)return move(state.l,!state.focus,2)
+ if(phase()<topStep(cur().num))return stepTo(1)
+ stepTo(2)
+}
+function nextTitle(){
+ const t=pages[state.l+1]
+ if(t.kind==='end')return '回到開首的問卷'
+ if(t.qid!=null)return '課堂練習'
+ if(t.section!==cur().section)return chapters[t.section]
+ return '下一頁'
 }
 function lesson(){
- const z=cur(),i=phase(),p=oral[z.num],swap=i===2&&state.focus
- const title=p[2*i],note=p[2*i+1+(swap?1:0)]
- const steps=i===0?'揭曉答案':i===1?'看示範':pages[state.l+1]?.qid!=null?'進入練習':'下一頁'
- const advanceButton=student?'<span class="follow">'+ic('screen')+'跟隨老師</span>':button('prev',ic('back')+'<span class="hideS">'+(i?'上一步':'上一頁')+'</span>','ghost','aria-label="上一步"')+button('next',steps,'primary')
- const tag=i===0?(solo?'先想一想':'全班口答　·　不用提交'):i===1?'答案　／　'+p[0]:(solo?'試一試':'課堂示範')
- const toggle=i===2&&!student?button('focus','<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 8h16l-4-4M20 16H4l4 4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'+p[swap?8:7],'switchCase','title="切換示範（H）"'):''
- const heading=i===1&&!student?button('focus',title,'answerTitle','title="標示答案（H）" aria-pressed="'+state.focus+'"'):title
- return '<section class="chalk stage'+i+(i===1&&state.focus?' emphasized':'')+'" aria-live="polite"><div class="promptTitle"><div class="lessonTag">'+tag+'</div><h1>'+heading+'</h1></div>'+blackboard(z.num,i,swap)+'<div class="oralNote"><p>'+note+'</p>'+toggle+'</div></section>'+foot(advanceButton,phaseNav())
+ const z=cur(),n=z.num,i=phase(),p=oral[n],sw=i===2&&state.focus
+ const intro=openers[n]&&i===0,discuss=pauses.has(n)&&i===0,demo=i===2
+ const [title,explain,summary]=lecture[n]
+ const nav=student?'<span class="follow">'+ic('screen')+(discuss?'想一想，口頭回答':'跟隨老師講解')+'</span>':button('prev',ic('back')+'<span class="hideS">'+(i?'上一步':'上一頁')+'</span>','ghost','aria-label="上一步"')+nextBtn(intro?openers[n][3]:discuss?'講解答案':nextTitle())
+ const extra=student?'':intro?'':discuss?'<b class="questionHint">'+(solo?'先試着說出理由':'全班口答，毋須提交')+'</b>':demo?button('phase'+topStep(n),'返回講解','ghost'):button('phase2',ic('screen')+(n===2?'另例　計算分數':'看示範'),'ghost','title="示範（H）"')
+ if(intro){
+  const [heading,context,idea]=openers[n]
+  return '<section class="lectern chapterStart stage0"><div class="written"><h1>'+heading+'</h1><p>'+context+'</p><p class="turn">'+idea+'</p></div>'+responseSheet(n)+'</section>'+foot(nav,extra)
+ }
+ const heading=demo?p[4]:discuss?p[0]:title
+ const lead=demo?p[5+Number(sw)]:discuss?p[1]:explain
+ const note=discuss?(solo?'先想一想，再看解釋。':'請用一句話說出你的理由。'):demo?(student?'觀察老師切換示範前後的變化。':button('focus',p[sw?8:7],'switchCase','title="切換示範（H）"')):summary
+ const diagram=n===2&&!demo?'<div class="firstExample"><div><strong>頭五份回答</strong><div class="votingGrid"><span class="yes">會</span><span class="yes">會</span><span>不會</span><span class="yes">會</span><span>不會</span></div></div><div class="firstCount">答「會」的人數<b>3 人</b></div></div>':blackboard(n,demo?2:discuss?0:1,sw)
+ return '<section class="chalk textbook stage'+i+(discuss?' discussion':'')+(demo?' demonstration':'')+'"><div class="lessonText"><h1>'+heading+'</h1><p>'+lead+'</p></div>'+diagram+'<div class="boardNote">'+note+'</div></section>'+foot(nav,extra)
+}
+function end(){
+ const open=phase()>0
+ const title=open?'從 20 份回答到 60%':'問卷上的 60% 從哪裏來？'
+ const lead=open?'電腦按程式指令，把個別回答整理成資訊。':(solo?'試用自己的說話解釋，再核對下方三步。':'請向同桌用三句話解釋這張統計圖。')
+ const data=open?['20 位學生各自選擇「會」或「不會」。','程式數出 12 人答「會」，12 ÷ 20 ＝ 0.6，寫成 60%。','螢幕顯示統計圖，答「會」的學生佔全班六成。']:['同學交了甚麼資料？','程式怎樣由回答得出百分比？','老師怎樣看見結果？']
+ const rows=data.map((x,i)=>'<dt>'+['輸入','處理','輸出'][i]+'</dt><dd>'+x+'</dd>').join('')
+ const finish=isProjection?button('goto0','返回封面','ghost'):teacher?button('classReport','課堂紀錄','ghost')+button('endclass','結束課堂','primary'):button('progress','我的練習','ghost')+(solo?button('goto0','溫習目錄','primary'):'')
+ const nav=(student?'':backBtn())+(open?finish:student?'<span class="follow">口頭回答，毋須提交</span>':nextBtn('核對三個步驟'))
+ return '<section class="lectern recap '+(open?'complete':'')+'"><div class="written"><h1>'+title+'</h1><p>'+lead+'</p><dl class="closingNotes">'+rows+'</dl></div>'+responseSheet(24)+'</section>'+foot(nav)
 }
 function talkTrack(z){
- if(z.kind!=='teach')return '<p>'+esc(z.ask||z.extra||'')+'</p>'
- const p=oral[z.num]
- return '<p><b>口答</b>　'+p[0]+' '+p[1]+'</p><p><b>揭曉</b>　'+p[2]+'。'+p[3]+'</p><p><b>示範</b>　'+p[5]+' 按「'+p[7]+'」，再請學生解釋變化。'+p[6]+'</p>'
+ const n=z.num,t=pages[n]
+ const line=(label,what)=>what?'<p><b>'+label+'</b>　'+esc(what)+'</p>':''
+ const next=t?(speak[t.num]||linksToPractice[t.num]||lecture[t.num]?.[0]):''
+ const after=t?line('轉到下一頁',handoff[n]||next):''
+ if(n===1)return line('開場',speak[1])+line('安排','講解時先望大屏幕，見到「課堂練習」先用電腦。上半節講到第 23 頁。')+after
+ if(n===44)return line('離堂口答',speak[44])+line('核對','收集 20 份回答，數出 12 人答「會」，再計出 60%，用統計圖顯示。請學生說出「點算」和「計算」兩個動作。')+line('收結','停止投影後才查閱個別學生的作答。學生可在原網址選「自主溫習」。')
+ if(isQ())return line('練習目的',linksToPractice[n])+line('學生操作',z.action)+line('完成標準',z.criterion)+line('講評',z.reason)+after
+ return line('承接上文',speak[n])+line('講解',lecture[n][1])+line('板書重點',lecture[n][2])+(pauses.has(n)?line('口答',oral[n][1])+line('核對',oral[n][2]):'')+line('選用示範',oral[n][5]+' '+oral[n][6])+after
 }
+
 
 function draft(z){
  return drafts[z.qid]??={a:answers[z.qid]?.a.slice()||[],hits:[],v:12}
@@ -1074,12 +1366,12 @@ function updatePairs(z){
 }
 function pairPage(z,locked,actions){
  const before=teacher&&!shown,editing=!locked
- const label=teacher?'全班實作':editing?'輪到你':answers[z.qid]?'我的作答':'已截止'
+ const label=teacher?'課堂練習':editing?'課堂練習':answers[z.qid]?'我的作答':'已截止'
  let tip=''
  if(before)tip='<div id="collect" class="instruct"></div>'
  else if(!editing)tip=feedback(z)
  const help=editing?'<span id="pairStatus" role="status" aria-live="polite"></span>':teacher?'<b id="count"></b>':''
- const heading='<div class="taskhead"><div class="pair"><b>'+label+'　/　分類配對</b><span>任務 '+num(z.qid+1)+' / '+tasks.length+'</span></div><h1>'+esc(z.title)+'</h1><p>'+esc(z.action)+'</p></div>'
+ const heading='<div class="taskhead"><div class="pair"><b>'+label+'　/　分類配對</b><span class="exPurpose">'+esc(linksToPractice[z.num])+'</span></div><h1>'+esc(z.title)+'</h1><p>'+esc(z.action)+'</p></div>'
  return '<section class="practice '+(locked?'reviewPairs':'choosePairs')+'">'+heading+'<div class="workspace">'+pairWork(z,locked)+'</div>'+tip+'</section>'+foot(actions,help)
 }
 
@@ -1121,15 +1413,15 @@ function feedback(z){
 function exercise(){
  const z=cur(),r=answers[z.qid],d=draft(z),locked=!!(teacher||shown||(r&&!d.editing))
  let actions=''
- if(teacher)actions=backBtn()+(shown?button('reopen','再開放','ghost')+nextBtn('下一頁'):button('reveal','截止並講解','primary'))
+ if(teacher)actions=backBtn()+(shown?button('reopen','再開放','ghost')+nextBtn(nextTitle()):button('reveal','截止並講解','primary'))
  else{
  if(!locked)actions=button('clear','重填','ghost')+button('submit',solo?'檢查答案':'提交答案','primary',valid(z)?'':'disabled')
  else if(!shown&&r&&!r.pending&&r.ok!==true)actions=button('revise','再試一次')
- if(solo)actions=backBtn()+actions+(locked?nextBtn('下一頁'):'')
+ if(solo)actions=backBtn()+actions+(locked?nextBtn(nextTitle()):button('next','略過','ghost'))
  else if(locked)actions='<span class="follow">'+(r?'已提交':'已截止')+'</span>'+actions
  }
  if(z.kind==='match')return pairPage(z,locked,actions)
- return '<section class="practice"><div class="taskhead"><div class="pair"><b>'+ (teacher?'全班實作':locked&&r?'我的作答':'輪到你')+'　 /　 '+iconsGroup[z.kind]+'</b><span>任務 '+num(z.qid+1)+' / '+tasks.length+'</span></div><h1>'+z.title+'</h1><p>'+z.action+'</p></div><div class="workspace">'+work(z,locked)+'</div>'+feedback(z)+'</section>'+foot(actions,teacher?'<b id="count"></b>':'')
+ return '<section class="practice"><div class="taskhead"><div class="pair"><b>'+ (teacher?'課堂練習':locked&&r?'我的作答':'課堂練習')+'　 /　 '+iconsGroup[z.kind]+'</b><span class="exPurpose">'+esc(linksToPractice[z.num])+'</span></div><h1>'+z.title+'</h1><p>'+z.action+'</p></div><div class="workspace">'+work(z,locked)+'</div>'+feedback(z)+'</section>'+foot(actions,teacher?'<b id="count"></b>':'')
 }
 function records(){
  return '<div class="records">'+tasks.map(z=>{
@@ -1137,10 +1429,7 @@ function records(){
  return button('goto'+(z.num-1),'<b>'+num(z.qid+1)+'</b><span>'+z.title+'</span><strong class="'+(a?.ok?'good':'')+'">'+(a?s:'未交')+'</strong>','record',student?'disabled':'')
  }).join('')+'</div>'
 }
-function end(){
- const ok=Object.values(answers).filter(a=>a.ok===true).length
- return '<section class="ending"><h1>'+(teacher?'全班課堂紀錄':cur().title)+'</h1>'+(teacher?'<div id="closing"></div><p>未完成的任務，可從目錄回到該頁再開放。請在「課堂紀錄」查看學生原文。</p>'+button('list','檢視名單')+recordLink()+button('endclass','結束課堂'):'<p>已交 '+total()+' / 15　 ·　 客觀題答對 '+ok+' / 14　 ·　 三格解說另行核對</p>'+records())+'</section>'+foot(student?button('report',ic('download')+'下載個人紀錄'):'')
-}
+
 function render(){
  if(solo)notice.textContent=''
  const z=cur()
@@ -1160,7 +1449,7 @@ function render(){
  persist();update();scrollTo(0,0)
 }
 function menu(){
- show('toc','課堂目錄 · 44 頁','<div class="toc">'+chapters.map((c,i)=>'<div><b>'+num(i+1)+'　'+c+'</b>'+pages.map((z,j)=>z.section!==i?'':button('goto'+j,'<span>'+num(j+1)+'</span>'+z.title,(j===state.l?'here':z.qid!=null?'practiceLink':'ghost'),student?'disabled':'')).join('')+'</div>').join('')+'</div>')
+ show('toc','課堂目錄','<div class="toc">'+chapters.map((c,i)=>'<div><b>'+num(i+1)+'　'+c+'</b>'+pages.map((z,j)=>z.section!==i?'':button('goto'+j,'<span>'+num(j+1)+'</span>'+z.title,(j===state.l?'here':z.qid!=null?'practiceLink':'ghost'),student?'disabled':'')).join('')+'</div>').join('')+'</div>')
 }
 function tally(){return count()+' / '+users.length+' 人已交'}
 function update(){
@@ -1173,7 +1462,7 @@ function update(){
  const k=cur().kind,ok=users.filter(u=>u[2]?.ok).length
  el('collect').textContent=k==='write'?'收齊三格後，請兩位學生口述自己的答案。':cur().criterion+'　'+(count()?'已答對 '+ok+' 人。'+(3*ok<users.length*2?'請留時間讓學生訂正。':''):'')
  }
- if(el('closing'))el('closing').textContent=users.filter(u=>u[3]===tasks.length).length+' / '+users.length+' 人完成全部任務'
+ if(el('closing'))el('closing').textContent=users.filter(u=>u[3]===tasks.length).length+' / '+users.length+' 人完成全部練習'
  if(modal==='list'&&el('people')){
  const s=users.map(([id,on,a,n])=>'<div class="pair"><b>'+id+'</b> '+(on?'在線':'離線')+' · 已交 '+n+'/15 '+(isQ()?(a?'本題已交':'本題未交'):'')+button('drop.'+id,'解除連線','ghost')+'</div>').join('')||'<p>未有學生加入。</p>'
  if(el('people').innerHTML!==s)el('people').innerHTML=s
@@ -2755,21 +3044,11 @@ function accept(d,force=false){
 }
 function move(l,focus=false,level=0){
  if(student||!pages[l]||busy)return
- const next={l,focus,phase:pages[l].kind==='teach'?level:0}
+ const next={l,focus,lecture:1,phase:['teach','end'].includes(pages[l].kind)?level:0}
  if(teacher)return act('move',{state:next})
  dismiss();state=next;render()
 }
-function advance(dir){
- if(student||pop.open)return
- if(busy){if(turning)queuedDirection=dir;return}
- if(cur().kind==='teach'&&phase()+dir>=0&&phase()+dir<=2)return stepTo(phase()+dir)
- if(dir<0&&pages[state.l-1]?.kind==='teach')return move(state.l-1,false,2)
- if(isQ()&&dir>0){
- if(teacher&&!shown)return reveal()
- if(solo&&(!answers[cur().qid]||draft(cur()).editing)){el('notice').textContent='請先完成本題，或用目錄跳至其他頁。';return}
- }
- move(state.l+dir)
-}
+function advance(dir){return flow(dir)}
 function reveal(){
  if(!teacher||!isQ()||shown)return
  show('confirm','確認截止作答','<p id="confirmed"></p><div class="row">'+button('close','等一等')+button('confirm','公布答案','primary')+'</div>');update()
@@ -2820,12 +3099,15 @@ document.addEventListener('click',e=>{
  if(student)return
  if(a==='prev'||a==='next')return advance(a==='next'?1:-1)
  if(a.startsWith('goto'))return move(+a.slice(4))
- if(a==='focus')return move(state.l,!state.focus,Math.max(1,phase()))
+ if(a==='focus')return demoControl()
  if(a.startsWith('phase'))return stepTo(+a.slice(-1))
  if(!teacher)return
+ if(a==='classReport'){
+  show('closing','課堂紀錄','<p id="closing"></p><p>客觀題共 14 題，三格解說由教師另行批閱。</p><div class="row">'+button('list','學生名單')+button('csv','匯出 CSV')+recordLink()+'</div>');update();return
+ }
  if(a==='guide'){
  const z=cur()
- return show('guide','第 '+z.num+' 頁　·　'+z.start+' 至 '+(z.start+z.d)+' 分鐘',talkTrack(z)+'<p>按 → 揭曉答案，再按 → 看示範。按示範下方的按鈕或 H 切換情境。按 ← 返回上一步。第 24 頁開始下半節。</p>'+button('close','返回課堂','primary'))
+ return show('guide','第 '+z.num+' 頁　·　'+z.start+' 至 '+(z.start+z.d)+' 分鐘','<div class="tGuide">'+talkTrack(z)+'</div><p>按 → 順序講解，按 ← 回看。示範可按需要開啟，第 24 頁開始下半節。</p>'+button('close','返回課堂','primary'))
  }
  if(a==='room')return showRoom()
  if(a==='reveal')return reveal()
@@ -2844,7 +3126,7 @@ document.addEventListener('keydown',e=>{
   e.preventDefault();advance(['ArrowRight','PageDown'].includes(e.key)?1:-1)
  }
  if(e.key.toLowerCase()==='f')full()
- if(e.key.toLowerCase()==='h'&&cur().kind==='teach')move(state.l,!state.focus,Math.max(1,phase()))
+ if(e.key.toLowerCase()==='h'&&cur().kind==='teach')demoControl()
 })
 start()
 if(!solo&&!manage)setInterval(poll,2500)
