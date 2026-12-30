@@ -1,0 +1,41 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>課前連線檢查 · 初二電腦</title><style>
+*{box-sizing:border-box}body{margin:0;background:white;color:#1d2028;font:18px/1.55 system-ui,"Microsoft JhengHei",sans-serif}header{padding:18px 5vw;border-bottom:1px solid #ddd;display:flex;justify-content:space-between;align-items:center}a{color:#005aba;text-decoration:none;font-weight:660}main{width:min(92%,720px);margin:clamp(22px,6vh,70px) auto 40px}h1{margin:.12em 0;font-size:clamp(30px,4vw,48px);letter-spacing:-.03em}p{margin:.55em 0;color:#495161}section h2{font-size:1.1em;margin:1em 0 0}ol{padding-left:1.3em;margin:.5em 0;font-size:.96em}ol li{display:list-item;border:0;margin:.4em 0;padding:0}ul{list-style:none;padding:0;margin:1.1em 0;border-block:1px solid #dadee6}li{display:flex;gap:.6em;align-items:center;justify-content:space-between;padding:.86em 0}li+li{border-top:1px solid #eaedf4}strong{color:#4d576c;flex-shrink:0}strong[data-state=y]{color:#067253}strong[data-state=n]{color:#a3350b}#result{font-weight:650;color:#192437}nav{display:flex;gap:.65em;align-items:center;flex-wrap:wrap;margin:1.2em 0}button,nav a{appearance:none;border:0;border-radius:12px;background:#edf4ff;padding:.64em 1em;font:inherit;font-weight:650;color:#005aba;cursor:pointer}button{background:#0766cd;color:white}button:disabled{background:#8792a5}button:focus-visible,a:focus-visible{outline:3px solid #196fd4;outline-offset:3px}small,details{font-size:.89em;color:#525966}summary{cursor:pointer;color:#0754ac;font-weight:700}details{padding:.6em 0}details p{overflow-wrap:anywhere}#help{padding:1em 1.2em;border-radius:14px;background:#f2f6fa;margin:1.1em 0}#help p{margin:.2em 0}code{overflow-wrap:anywhere;font-size:.95em}#help a{display:inline-block;margin:.25em .9em .1em 0}
+@media(max-width:480px){body{font-size:16px}nav a,button{padding:.65em .75em}}
+</style></head><body><header><b>初二電腦</b><a href="../">學生首頁</a></header>
+<main><h1>這部電腦能同步上課嗎？</h1><p>請在教師機和一部學生機分別開啟此頁。檢查無需登入，不會開班或傳送作答。</p>
+<ul><li>讀取網頁教材<strong id="lesson">檢查中</strong></li><li>開啟網上課堂服務<strong id="reach">檢查中</strong></li><li>課堂服務回應<strong id="sync">檢查中</strong></li></ul>
+<div aria-live="polite"><p id="result">正在檢查連線…</p><div id="help" hidden><p id="hint"></p><a href="../teacher/">教師入口</a><a href="../join/">學生入堂</a></div></div>
+<section id="campus" hidden><h2>校內同步上課</h2><ol><li>教師機先解壓校內版 ZIP，雙擊「啟動初二課堂.cmd」，保持視窗開啟。</li><li>請學生掃描投影的二維碼，或把顯示的完整學生網址輸入瀏覽器網址列。網址以 http 開頭，以 8782 結尾。</li><li>學生用校內版顯示的新代碼和代號加入。先試一部學生機，確認教師機見到人數增加。</li></ol><small>校內版和網上版各自儲存紀錄。若兩部電腦無法互通，請校方核對兩機之間的 TCP 8782 連線。教師端的 127.0.0.1 網址只限本機。</small></section>
+<nav><button id="again" disabled>重新檢查</button><a href="../screen/">只用投影</a><a href="../">個人練習</a></nav>
+<details><summary>給學校資訊人員的連線資料</summary><p>教材主機為 <code>leochan077.github.io</code>。教師和學生須能經 HTTPS 連接 <code id="edge"></code>，課堂請求使用 <code>POST /live/</code> 下各路徑。請按校方規定核對兩個網段的 DNS、HTTPS 連線及網域政策。</p><p id="detail"></p></details>
+<small>檢查只反映當前裝置及網絡。正式上課前，請用一個測試代號試入堂。</small></main>
+<script>
+const host='https://f2-computer-class-2627.speedytick10.chatgpt.site',by=id=>document.getElementById(id)
+by('edge').textContent=new URL(host).hostname
+const clear=(id,msg,mode='')=>{by(id).textContent=msg;by(id).dataset.state=mode}
+async function probe(id,url,options,check){
+ const task=(async()=>{const r=await fetch(url,{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',...options});if(r.type!=='opaque'&&!r.ok)throw new Error('HTTP '+r.status);if(!await check(r))throw new Error('回應未能確認')})()
+ let timer
+ try{await Promise.race([task,new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error('逾時')),9000)})]);clear(id,id==='reach'?'收到回應':'正常','y');return true}
+ catch(e){clear(id,e instanceof TypeError?(navigator.onLine===false?'裝置離線':'連線未成功'):e.message,'n');return false}
+ finally{clearTimeout(timer)}
+}
+async function run(){
+ by('again').disabled=true;by('help').hidden=true;clear('result','正在檢查連線…')
+ for(const id of ['lesson','reach','sync'])clear(id,'檢查中')
+ const [a,b,c]=await Promise.all([
+ probe('lesson','../index.html',{},async r=>(await r.text()).includes('function blackboard(')),
+ probe('reach',host+'/teacher/',{mode:'no-cors',redirect:'follow',method:'HEAD'},async()=>true),
+ probe('sync',host+'/live/status',{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:'{}'},async r=>{try{return (await r.json()).ready===true}catch{return false}})
+ ])
+ const all=a&&c
+ clear('result',all?'這部電腦可連接同步服務。':!a?'未能讀取最新教材。':b?'能收到網站回應，仍未能確認課堂同步。':'可讀取教材，但連不到網上課堂服務。')
+ clear('hint',all?'老師可登入開課。學生用老師顯示的六位數代碼加入。':!a?'請先確認已連接學校網絡，再重新檢查。':b?'可試用直連入口。若仍未能連線，請按下方的校內上課指引。':'請用校內上課方式，或先投影講解。兩個網上入口共用同一個同步服務。')
+ by('campus').hidden=all;by('help').hidden=false
+ by('help').querySelectorAll('a').forEach((link,i)=>{link.hidden=!all&&!b;link.style.display=link.hidden?'none':'inline-block';link.textContent=(all?'':'直連')+(i?'學生入堂':'教師入口');link.href=(all?'../':host+'/')+(i?'join/':'teacher/')})
+ by('again').disabled=false
+ by('detail').textContent='檢查時間　'+new Date().toLocaleString('zh-Hant')+'　教材 '+by('lesson').textContent+'　網站 '+by('reach').textContent+'　同步 '+by('sync').textContent
+}
+by('again').onclick=run;run()
+</script></body></html>
+
