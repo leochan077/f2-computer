@@ -6,7 +6,7 @@
 <ul><li>讀取網頁教材<strong id="lesson">檢查中</strong></li><li>開啟網上課堂服務<strong id="reach">檢查中</strong></li><li>課堂服務回應<strong id="sync">檢查中</strong></li></ul>
 <div aria-live="polite"><p id="result">正在檢查連線…</p><div id="help" hidden><p id="hint"></p><a href="../teacher/">教師入口</a><a href="../join/">學生入堂</a></div></div>
 <section id="campus" hidden><h2>校內同步上課</h2><ol><li>教師機先解壓校內版 ZIP，雙擊「啟動初二課堂.cmd」，保持視窗開啟。</li><li>請學生掃描投影的二維碼，或把顯示的完整學生網址輸入瀏覽器網址列。網址以 http 開頭，以 8782 結尾。</li><li>學生用校內版顯示的新代碼和代號加入。先試一部學生機，確認教師機見到人數增加。</li></ol><small>校內版和網上版各自儲存紀錄。若兩部電腦無法互通，請校方核對兩機之間的 TCP 8782 連線。教師端的 127.0.0.1 網址只限本機。</small></section>
-<nav><button id="again" disabled>重新檢查</button><a href="../screen/">只用投影</a><a href="../">個人練習</a></nav>
+<nav><button id="again" disabled>重新檢查</button><a href="../screen/">只用投影</a><a href="../review/">自主溫習</a></nav>
 <details><summary>給學校資訊人員的連線資料</summary><p>教材主機為 <code>leochan077.github.io</code>。教師和學生須能經 HTTPS 連接 <code id="edge"></code>，課堂請求使用 <code>POST /live/</code> 下各路徑。請按校方規定核對兩個網段的 DNS、HTTPS 連線及網域政策。</p><p id="detail"></p></details>
 <small>檢查只反映當前裝置及網絡。正式上課前，請用一個測試代號試入堂。</small></main>
 <script>

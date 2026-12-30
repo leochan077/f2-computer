@@ -795,7 +795,7 @@ function foot(custom='',mid=''){
  return '<footer><div class="row meta">'+infoLine()+'</div>'+mid+'<div class="row nav">'+(custom||side)+'</div></footer>'
 }
 function home(){
- return '<section class="intro"><div class="welcome"><div class="headcopy"><h1>電腦怎樣<br>處理<span>資料</span>？</h1><div class="homeinfo">44 頁　／　15 項練習</div><div class="row">'+nextBtn('開始投影')+button('toc','課堂目錄','ghost')+'</div></div><div class="heroart">'+starter()+'</div></div><section class="aims"><b>今日學習目標</b><div><strong>01</strong>辨認輸入和輸出設備</div><div><strong>02</strong>用三步解釋電腦怎樣處理資料</div></section></section><footer class="homefoot"><b>全班看投影口答。個人練習需自行開啟，不會傳送給老師。</b>'+button('about','上課方式','ghost')+'</footer>'
+ return '<section class="intro"><div class="welcome"><div class="headcopy"><h1>電腦怎樣<br>處理<span>資料</span>？</h1><div class="homeinfo">44 頁　／　15 項練習</div><div class="row">'+nextBtn('開始投影')+button('toc','課堂目錄','ghost')+'</div></div><div class="heroart">'+starter()+'</div></div><section class="aims"><b>今日學習目標</b><div><strong>01</strong>辨認輸入和輸出設備</div><div><strong>02</strong>用三步解釋電腦怎樣處理資料</div></section></section><footer class="homefoot"><b>全班看投影口答。自主溫習需自行開啟，不會傳送給老師。</b>'+button('about','上課方式','ghost')+'</footer>'
 }
 // Each example has a question, a direct answer, and two teacher-controlled demonstrations.
 const oral={
@@ -1124,7 +1124,7 @@ function render(){
   demo(draft(z).v)
  }
  const tip=el('collect')
- if(tip)tip.textContent='請先口答或在個人練習作答，再一起核對。'
+ if(tip)tip.textContent='請先口答或在自主溫習作答，再一起核對。'
  const countBox=el('count')
  if(countBox)countBox.remove()
  if(z.kind==='match')updatePairs(z)
@@ -1169,7 +1169,7 @@ function submit(){
  answers[z.qid]=recordAnswer(z,d.a.slice(),answers[z.qid]);render()
 }
 function download(){
- const content=asCSV([csvHead,...csvRows(identity||'個人練習',answers,room)])
+ const content=asCSV([csvHead,...csvRows(identity||'自主溫習',answers,room)])
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([content],{type:'text/csv;charset=utf-8'}));a.download='初二電腦_課堂紀錄.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000)
 }
 document.addEventListener('input',e=>{
@@ -1186,7 +1186,7 @@ document.addEventListener('click',e=>{
  if(!a||busy)return
  if(solo)notice.textContent=''
  if(a==='sync')return location.assign('./join/');if(a==='alone')return move(1);if(a==='close')return dismiss()
- if(a==='about')return show('screen','只用投影','<p>這個畫面不會收集學生答案。按 → 逐步講解或揭曉，按 ← 返回。</p><p>學生可開啟 <b>leochan077.github.io/f2-computer/</b>，選「個人練習」，從目錄跳到指定頁。完成後在「我的練習」下載個人紀錄。</p><p><a class="link" href="../teacher/">返回同步教師入口</a></p>')
+ if(a==='about')return show('screen','只用投影','<p>這個畫面不會收集學生答案。按 → 逐步講解或揭曉，按 ← 返回。</p><p>學生可開啟 <b>leochan077.github.io/f2-computer/</b>，選「自主溫習」，從目錄跳到指定頁。完成後在「我的練習」下載個人紀錄。</p><p><a class="link" href="../teacher/">返回同步教師入口</a></p>')
  if(a==='summary'){shown=true;return render()}
  if(a==='home')return move(0)
  if(a==='reopen'){shown=false;return render()}

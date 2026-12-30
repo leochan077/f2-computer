@@ -1245,7 +1245,7 @@ function entryNetwork(f){
  swap.href=entryURL()
  const rescue=document.createElement('div')
  rescue.className='emergency'
- rescue.innerHTML=(student?'<a href="../">改用個人練習</a>':manage?'':'<a class="project" href="../screen/">先開投影，不收答案</a>')+'<a href="../check/">檢查校網連線</a>'
+ rescue.innerHTML=(student?'<a href="../review/">改用自主溫習</a>':manage?'':'<a class="project" href="../screen/">先開投影，不收答案</a>')+'<a href="../check/">檢查校網連線</a>'
  links.insertBefore(rescue,swap)
  tip.textContent=student?'若老師已開校內版，請直接掃描投影二維碼或輸入校內網址。個人練習不會傳送給老師。':manage?'須連上原有同步服務才能查看網上紀錄。':'全班同步可改用校內版。教師機解壓校內套件，開啟「啟動初二課堂.cmd」，學生再掃投影二維碼。'
  swap.textContent='試用直連入口（同一服務）'
@@ -1300,7 +1300,7 @@ async function start(){
 
 function join(msg=''){
  live=false;rev=-1;saveToken('');dismiss();notice.textContent=''
- app.innerHTML='<div class="joinbox"><form>'+brand+'<h1>加入同步課堂</h1><label>課室代碼<input required name="code" maxlength="6" inputmode="numeric" pattern="[0-9]{6}" autocomplete="off" placeholder="老師顯示的六位數字"></label><label>學生代號<input required maxlength="10" name="sid" pattern="[a-zA-Z0-9]{1,10}" placeholder="例如 A07" autocomplete="off"></label><p class="small">請用老師指定的代號，切勿填寫姓名或電話。代號、作答及提交時間會儲存在網上課室，供老師查閱。</p><p id="issue" class="alert" role="alert"></p><button class="primary">加入課堂 '+ic('next')+'</button><a class="link" href="../">返回個人練習</a></form></div>'
+ app.innerHTML='<div class="joinbox"><form>'+brand+'<h1>加入同步課堂</h1><label>課室代碼<input required name="code" maxlength="6" inputmode="numeric" pattern="[0-9]{6}" autocomplete="off" placeholder="老師顯示的六位數字"></label><label>學生代號<input required maxlength="10" name="sid" pattern="[a-zA-Z0-9]{1,10}" placeholder="例如 A07" autocomplete="off"></label><p class="small">請用老師指定的代號，切勿填寫姓名或電話。代號、作答及提交時間會儲存在網上課室，供老師查閱。</p><p id="issue" class="alert" role="alert"></p><button class="primary">加入課堂 '+ic('next')+'</button><a class="link" href="../review/">自主溫習（免代碼）</a></form></div>'
  const f=$('form');f.code.value=(new URLSearchParams(location.search).get('room')||'').replace(/\D/g,'').slice(0,6)
  $('#issue').textContent=msg
  const network=entryNetwork(f)
